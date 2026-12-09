@@ -11,7 +11,7 @@ Built for the **Gibi Gubae** student fellowship, where about a thousand new stud
 | **Status** | In production since October 2026 |
 | **Stack** | React 19 · TypeScript · Vite · Tailwind · Django 5.2 · Django REST Framework · PostgreSQL · Docker |
 
-> This is a private repository. It holds no credentials: every secret is read from environment variables (see [docs/configuration.md](docs/configuration.md)).
+> This repository is public and open source under the [MIT License](LICENSE). It holds no credentials: every secret is read from environment variables (see [docs/configuration.md](docs/configuration.md)).
 
 ## The problem
 
@@ -118,7 +118,7 @@ Everything else (people, roles, groups, courses, families) is created from the w
 ## Tests and checks
 
 ```bash
-cd backend  && uv run pytest              # 458 tests
+cd backend  && uv run pytest              # 639 tests
 cd frontend && npx tsc -b && npm run build
 ```
 
@@ -138,4 +138,4 @@ Start at [docs/README.md](docs/README.md). Also useful:
 
 ## License
 
-Private project. Not licensed for reuse or redistribution.
+Finot is open source under the [MIT License](LICENSE).
