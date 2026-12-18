@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
+import { AttendanceInsights } from '@/components/attendance-insights';
 import { Screen } from '@/components/screen';
 import { ErrorView, LoadingView } from '@/components/status-views';
 import { AppText } from '@/components/ui/app-text';
@@ -117,6 +118,8 @@ export default function ManageReport() {
       ) : null}
 
       <ExportButton path={`course-attendance/${report.semester_course}/`} fileName="course-attendance.xlsx" />
+
+      <AttendanceInsights path={`/api/attendance/insights/courses/${report.semester_course}/`} course />
 
       {report.students.length === 0 ? (
         <Card>

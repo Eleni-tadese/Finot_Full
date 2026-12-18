@@ -524,3 +524,25 @@ export type CourseAttendanceReport = {
   sessions: { id: string; date: string; topic: string; marked: boolean }[];
   students: ReportStudent[];
 };
+
+// --- Attendance insights (Phase 1b): GET /api/attendance/insights/courses/<id>/ (and later insights/events/) ---
+export type InsightRow = {
+  id: number | string;
+  title: string;
+  date: string; // class day "YYYY-MM-DD", or an event's start (ISO)
+  topic?: string;
+  roster: number;
+  present: number;
+  absent: number;
+  unmarked: number;
+  rate: number; // present / roster, in %
+  counted: boolean; // attendance was taken (at least one Present or Absent)
+};
+export type Insights = {
+  events: InsightRow[];
+  at_risk: { id: number; name: string; batch_year: number | null; department: string | null }[];
+  at_risk_total: number;
+  next: { id: number | string; title: string; date: string; roster: number; expected_rate: number | null; expected_present: number | null; based_on: number } | null;
+  average_rate: number | null;
+  last_n: number;
+};

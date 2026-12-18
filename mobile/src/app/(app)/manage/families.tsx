@@ -8,6 +8,7 @@ import { AppButton } from '@/components/ui/app-button';
 import { AppText } from '@/components/ui/app-text';
 import { Card } from '@/components/ui/card';
 import { Chip } from '@/components/ui/chip';
+import { ExportButton } from '@/components/ui/export-button';
 import { brand } from '@/constants/brand';
 import { useApi } from '@/hooks/use-api';
 import { apiRequest, friendlyError } from '@/lib/api';
@@ -130,6 +131,7 @@ export default function ManageFamilies() {
         {t('fam_all_hint')}
       </AppText>
       <AppButton kind="outline" text={t('fam_new')} onPress={() => router.push('/manage/family-form' as never)} />
+      <ExportButton path="families/" fileName="families.xlsx" />
       {families.length === 0 ? (
         <Card>
           <AppText color={brand.muted}>{t('fad_none')}</AppText>
