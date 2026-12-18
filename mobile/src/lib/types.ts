@@ -400,3 +400,68 @@ export type DistributionOverview = {
   families: { id: number; name: string; member_count: number }[];
   batches: DistributionBatch[];
 };
+
+// --- Family rules (Phase 6b): GET families/distribution/setup/ and POST families/distribution/plan/ ---
+export type SpreadMode = 'mix' | 'together' | 'ignore';
+export type Factor = 'section' | 'dorm' | 'gender';
+// One section or dorm block: its number (null = not on file) and how many students have it.
+export type Spread = { value: number | null; count: number; women?: number; men?: number };
+// One women : men choice the server proposes, with the students it would leave over.
+export type RatioOption = { female: number; male: number; families_full: number; left_female: number; left_male: number; left_total: number };
+export type DistributionSetup = {
+  students: { total: number; women: number; men: number; no_gender: number };
+  sections: Spread[];
+  dorm_blocks: Spread[];
+  rooms: { students_with_room: number; rooms: number; shared: number; largest: number };
+  size: number;
+  default_size: number;
+  families: number;
+  ratios: RatioOption[];
+};
+export type PlanRules = {
+  size: number;
+  female_per_family: number;
+  male_per_family: number;
+  section_mode: SpreadMode;
+  dorm_mode: SpreadMode;
+  dorm_level: 'room' | 'block';
+  priority: Factor[];
+  place_remaining?: boolean;
+};
+export type PlanPerson = { id: number; name: string; gender: 'M' | 'F' | null; section: number | null; dorm_block: number | null };
+// The preview. `pairs` ([student id, family id]) and `new_families` are sent back unchanged to confirm.
+export type PlanResult = {
+  rows: {
+    family_id: number;
+    family_name: string;
+    total: number;
+    women: number;
+    men: number;
+    sections: Spread[];
+    dorm_blocks: Spread[];
+    members: PlanPerson[];
+  }[];
+  new_families: { temp_id: number; name: string }[];
+  pairs: [number, number][];
+  remaining: (PlanPerson & { reason: string })[];
+  summary: { students: number; placed: number; remaining: number; families: number; size: number };
+};
+// POST families/distribution/auto-preview/ : late students go to families with room (new families only if needed).
+export type LatePreview = {
+  rows: {
+    family_id: number;
+    family_name: string;
+    current: number;
+    after: number;
+    added: { id: number; name: string; dorm_block: number | null; section: number | null }[];
+    is_new?: boolean;
+    female?: number;
+    male?: number;
+  }[];
+  pairs: [number, number][];
+  new_families?: { temp_id: number; name: string }[];
+  total_added: number;
+  unplaced: { id: number; name: string; reason: string }[];
+  limit: number;
+};
+export type ConfirmResult = { applied: number; skipped: string[]; batch: DistributionBatch | null };

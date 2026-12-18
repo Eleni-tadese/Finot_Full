@@ -1,24 +1,42 @@
-import { StyleSheet, View } from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { Alert, StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { ErrorView, LoadingView } from '@/components/status-views';
+import { AppButton } from '@/components/ui/app-button';
 import { AppText } from '@/components/ui/app-text';
 import { Card } from '@/components/ui/card';
 import { Chip } from '@/components/ui/chip';
 import { brand } from '@/constants/brand';
 import { useApi } from '@/hooks/use-api';
+import { apiRequest, friendlyError } from '@/lib/api';
+import { useSession } from '@/lib/session';
 import { timeAgo } from '@/lib/time-ago';
 import type { AdminFamily, DistributionOverview } from '@/lib/types';
 import { useTranslation } from 'react-i18next';
 
-// Phase 6, step a (Family Admin and Super Admin): the Families page of the website, READ ONLY for now.
-// Two questions to the server: the overview (who waits, the last distributions) and the list of families.
-// The server refuses everybody else (IsSuperAdminOrFamilyAdmin), so this screen only reads and shows.
-// The next steps add the rules (preview, confirm, undo), the parent pool and the naming of fathers and mothers.
+// Phase 6 (Family Admin and Super Admin): the Families page of the website.
+// This screen is the hub: it shows who waits, every family and the last distributions, and opens the tools
+// (rules and preview, late students). The server refuses everybody else (IsSuperAdminOrFamilyAdmin).
 export default function ManageFamilies() {
   const { t } = useTranslation();
+  const router = useRouter();
+  const { accessToken } = useSession();
   const overview = useApi<DistributionOverview>('/api/admin-console/families/distribution/');
   const list = useApi<{ results: AdminFamily[] }>('/api/admin-console/families/');
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const reloadOverview = overview.reload;
+  const reloadList = list.reload;
+  const reload = useCallback(() => {
+    reloadOverview();
+    reloadList();
+  }, [reloadOverview, reloadList]);
+
+  // Coming back from a tool (a confirmed distribution, a new parent...): read the numbers again.
+  useFocusEffect(reload);
 
   const error = overview.error ?? list.error;
   const data = overview.data;
@@ -42,19 +60,61 @@ export default function ManageFamilies() {
     );
   }
 
-  const reload = () => {
-    overview.reload();
-    list.reload();
-  };
+  // Undo one distribution: its students leave their families (the families stay).
+  function askUndo(batchId: number) {
+    Alert.alert(t('adm_undo'), t('adm_confirm_undo'), [
+      { text: t('mng_cancel'), style: 'cancel' },
+      {
+        text: t('adm_undo'),
+        style: 'destructive',
+        onPress: async () => {
+          setBusy(true);
+          setNote(null);
+          try {
+            const res = await apiRequest<{ removed: number }>(`/api/admin-console/families/distribution/batches/${batchId}/undo/`, {
+              method: 'POST',
+              body: {},
+              token: accessToken,
+            });
+            setNote({ ok: true, text: t('adm_undone_n', { n: res.removed }) });
+            reload();
+          } catch (e) {
+            setNote({ ok: false, text: friendlyError(e, t('adm_save_failed')) });
+          } finally {
+            setBusy(false);
+          }
+        },
+      },
+    ]);
+  }
+
+  const waiting = data.unassigned_count;
 
   return (
     <Screen title={t('mng_sec_families')} onRefresh={reload} refreshing={overview.refreshing || list.refreshing}>
-      {/* Who is still waiting for a family */}
-      <Card style={[styles.card, data.unassigned_count > 0 && styles.warn]}>
-        <AppText variant="bodyStrong" color={data.unassigned_count > 0 ? brand.warning : brand.success}>
-          {data.unassigned_count > 0 ? t('fad_waiting_n', { n: data.unassigned_count }) : t('fad_waiting_none')}
+      {/* Who is still waiting for a family, and the two ways to place them */}
+      <Card style={[styles.card, waiting > 0 && styles.warn]}>
+        <AppText variant="bodyStrong" color={waiting > 0 ? brand.warning : brand.success}>
+          {waiting > 0 ? t('fad_waiting_n', { n: waiting }) : t('fad_waiting_none')}
         </AppText>
+        {waiting > 0 ? <AppButton text={t('fr_title')} onPress={() => router.push('/manage/family-rules' as never)} /> : null}
+        {waiting > 0 && families.length > 0 ? (
+          <>
+            <AppText variant="caption" color={brand.muted}>
+              {t('fam_late_banner', { n: waiting })}
+            </AppText>
+            <AppButton kind="outline" text={t('fam_place_late')} onPress={() => router.push('/manage/family-late' as never)} />
+          </>
+        ) : null}
       </Card>
+
+      {note ? (
+        <Card style={{ borderColor: note.ok ? brand.success : brand.danger, borderWidth: 1.5 }}>
+          <AppText variant="bodyStrong" color={note.ok ? brand.success : brand.danger}>
+            {note.text}
+          </AppText>
+        </Card>
+      ) : null}
 
       <AppText variant="heading" style={styles.section}>
         {t('fad_all')} ({families.length})
@@ -93,14 +153,18 @@ export default function ManageFamilies() {
         data.batches.map((b) => (
           <Card key={b.id} style={styles.card}>
             <View style={styles.line}>
-              <AppText variant="bodyStrong" style={styles.grow}>
-                {t('fad_students_n', { n: b.student_count })}
-              </AppText>
-              {b.undone_at ? <Chip text={t('fad_undone')} tone="grey" /> : null}
+              <View style={styles.grow}>
+                <AppText variant="bodyStrong">{t('fad_students_n', { n: b.student_count })}</AppText>
+                <AppText variant="caption" color={brand.muted}>
+                  {[b.created_by, timeAgo(b.created_at)].filter(Boolean).join(' · ')}
+                </AppText>
+              </View>
+              {b.undone_at ? (
+                <Chip text={t('fad_undone')} tone="grey" />
+              ) : (
+                <AppButton small kind="danger" text={t('adm_undo')} disabled={busy} onPress={() => askUndo(b.id)} />
+              )}
             </View>
-            <AppText variant="caption" color={brand.muted}>
-              {[b.created_by, timeAgo(b.created_at)].filter(Boolean).join(' · ')}
-            </AppText>
           </Card>
         ))
       )}
