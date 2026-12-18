@@ -461,5 +461,17 @@
   "fp_hint": "Namoonni bilisa abbaa/haadha ta'uu danda'an qofa tarreeffamaniiru: saala sirrii, waggaa 2ffaa fi isaa ol, eebbifamaa hin taane, maatii keessa hin jirre. “Ofumaan guuti” yaada kennuu qofa; osoo olkaa'uu dura filannoo kamiyyuu jijjiiruu dandeessa.",
   "fad_no_choice": "Maatii malee (filannoo kaasi)",
   "fad_none_free": "Filannoo kanaaf maatiin bilisa ta'e hin jiru.",
-  "fad_parents_done": "Maatiin hundi abbaa fi haadha qaba."
+  "fad_parents_done": "Maatiin hundi abbaa fi haadha qaba.",
+  "fam_new": "Maatii haaraa",
+  "fam_name": "Maqaa maatii",
+  "fad_father_opt": "Abbaa (dhiira, filannoo)",
+  "fad_mother_opt": "Haadha (dubartii, filannoo)",
+  "fam_religious": "Abbaa amantaa (filannoo)",
+  "fam_create": "Maatii uumi",
+  "fam_name_required": "Maatiidhaaf maqaa kenni.",
+  "fam_delete_confirm": "{{name}} haqamu? Barattoonni isaa {{n}} maatii malee hafu (irra deebi'anii ramadamuu danda'u). Abbaa fi haadhi bilisa ba'u.",
+  "fam_delete": "Maatii haqi",
+  "fam_all_hint": "Maatiin hundi abbaa fi haadha qabaachuu qaba. Maatii irratti kuufamu; barattoonni fuula 'Maatii' irratti ilaalu. Maatiin abbaa ykn haadha hin qabne dursee mul'ata.",
+  "fam_set_parents": "Abbaa fi haadha",
+  "save": "Galmeessi"
 }

@@ -126,13 +126,17 @@ export default function ManageFamilies() {
       <AppText variant="heading" style={styles.section}>
         {t('fad_all')} ({families.length})
       </AppText>
+      <AppText variant="caption" color={brand.muted}>
+        {t('fam_all_hint')}
+      </AppText>
+      <AppButton kind="outline" text={t('fam_new')} onPress={() => router.push('/manage/family-form' as never)} />
       {families.length === 0 ? (
         <Card>
           <AppText color={brand.muted}>{t('fad_none')}</AppText>
         </Card>
       ) : (
         families.map((f) => (
-          <Card key={f.id} style={styles.card}>
+          <Card key={f.id} style={styles.card} onPress={() => router.push(`/manage/family-form?id=${f.id}` as never)}>
             <View style={styles.line}>
               <AppText variant="bodyStrong" style={styles.grow}>
                 {f.name}

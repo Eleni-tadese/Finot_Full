@@ -461,5 +461,17 @@
   "fp_hint": "Only free people who may be parents are listed: the right gender, year 2 or above, not a graduate, not already in a family. “Fill automatically” only proposes: you can change any choice before you save.",
   "fad_no_choice": "No family (take the choice away)",
   "fad_none_free": "No family is free for this choice.",
-  "fad_parents_done": "Every family has a father and a mother."
+  "fad_parents_done": "Every family has a father and a mother.",
+  "fam_new": "New family",
+  "fam_name": "Family name",
+  "fad_father_opt": "Father (a man, optional)",
+  "fad_mother_opt": "Mother (a woman, optional)",
+  "fam_religious": "Religious father (optional)",
+  "fam_create": "Create family",
+  "fam_name_required": "Give the family a name.",
+  "fam_delete_confirm": "Delete {{name}}? Its {{n}} student(s) will be left without a family (you can place them again). The father and mother are freed.",
+  "fam_delete": "Delete family",
+  "fam_all_hint": "Every family should have a father and a mother. They are saved on the family, and students see them under Family. Families without both come first.",
+  "fam_set_parents": "Father and mother",
+  "save": "Save"
 }
