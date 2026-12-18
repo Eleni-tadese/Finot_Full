@@ -22,6 +22,7 @@ export default function ManageLayout() {
       <Stack.Screen name="days" options={{ title: t('mng_days_title') }} />
       <Stack.Screen name="day-form" options={{ title: t('mng_day_form_title') }} />
       <Stack.Screen name="plan" options={{ title: t('mng_plan_title') }} />
+      <Stack.Screen name="report" options={{ title: t('attendance_report') }} />
       <Stack.Screen name="overview" options={{ title: t('mng_sec_overview') }} />
       <Stack.Screen name="email" options={{ title: t('mng_sec_email') }} />
       <Stack.Screen name="questions" options={{ title: t('mng_sec_questions') }} />

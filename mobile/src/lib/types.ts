@@ -487,3 +487,40 @@ export type AssignParentsResult = {
   failed: number;
   results: { family_id: number | null; family_name: string; ok: boolean; errors: Record<string, string> }[];
 };
+
+// --- Course attendance report (Phase 1b): GET /api/course/semester-courses/<id>/attendance-report/ ---
+export type Standing = 'regular' | 'at_risk' | 'never' | 'no_data';
+export type ReportStudent = {
+  student_id: number;
+  username: string;
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  display_name: string; // the name, or "Slip 123" while the name is not written
+  name_missing: boolean;
+  is_slip: boolean;
+  email: string;
+  phone: string;
+  present: number;
+  absent: number;
+  unmarked: number;
+  percentage: number;
+  standing: Standing;
+  days: Record<string, 'PRESENT' | 'ABSENT'>; // class day id -> mark (a missing day was not marked)
+};
+export type CourseAttendanceReport = {
+  semester_course: string;
+  course_title: string;
+  batch_year: number;
+  academic_year: string;
+  semester: number;
+  status: string;
+  sessions_total: number;
+  sessions_held: number; // class days where attendance was taken
+  student_count: number;
+  standing_counts: Record<Standing, number>;
+  regular_from: number; // the percent from which a student counts as regular (50)
+  average_percentage: number;
+  sessions: { id: string; date: string; topic: string; marked: boolean }[];
+  students: ReportStudent[];
+};

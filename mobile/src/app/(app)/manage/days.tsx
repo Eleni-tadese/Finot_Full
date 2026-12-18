@@ -101,6 +101,11 @@ export default function ManageDays() {
                 </AppText>
               </Pressable>
             ) : null}
+            <Pressable style={styles.outline} onPress={() => router.push({ pathname: '/manage/report', params: { course, title: title ?? '' } } as never)}>
+              <AppText variant="bodyStrong" color={brand.primary}>
+                {t('attendance_report')}
+              </AppText>
+            </Pressable>
             {!completed ? (
               <View style={styles.row}>
                 <Pressable
