@@ -116,6 +116,12 @@ export default function ManageFamilies() {
         </Card>
       ) : null}
 
+      {/* Fathers and mothers: first the pool (choose, mark trained), then the naming */}
+      <Card style={styles.card}>
+        <AppText variant="heading">{t('fad_parents')}</AppText>
+        <AppButton kind="outline" text={t('pc_title')} onPress={() => router.push('/manage/family-pool' as never)} />
+      </Card>
+
       <AppText variant="heading" style={styles.section}>
         {t('fad_all')} ({families.length})
       </AppText>

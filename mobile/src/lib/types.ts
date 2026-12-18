@@ -465,3 +465,9 @@ export type LatePreview = {
   limit: number;
 };
 export type ConfirmResult = { applied: number; skipped: string[]; batch: DistributionBatch | null };
+
+// --- Parent pool (Phase 6c): GET families/parents/pool/?search= ---
+export type PoolPerson = { id: number; full_name: string; email: string; gender: 'M' | 'F' | null; year: number | null; department: string };
+// A chosen person: SELECTED = waits for the training, TRAINED = may be named father or mother.
+export type PoolChosen = PoolPerson & { status: 'SELECTED' | 'TRAINED'; note: string; assigned: boolean; selected_by: string };
+export type ParentPool = { chosen: PoolChosen[]; suggestions: PoolPerson[] };

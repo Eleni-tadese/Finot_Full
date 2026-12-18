@@ -28,6 +28,7 @@ export default function ManageLayout() {
       <Stack.Screen name="families" options={{ title: t('mng_sec_families') }} />
       <Stack.Screen name="family-rules" options={{ title: t('fr_title') }} />
       <Stack.Screen name="family-late" options={{ title: t('fam_place_late') }} />
+      <Stack.Screen name="family-pool" options={{ title: t('fad_parents') }} />
     </Stack>
   );
 }
