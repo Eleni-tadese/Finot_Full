@@ -281,6 +281,7 @@
   "mng_sec_class_attendance": "Argama kutaa",
   "mng_sec_email": "Haala imeelii",
   "mng_sec_event_attendance": "Argama taatee",
+  "mng_sec_families": "Maatiiwwan",
   "mng_sec_overview": "Ilaalcha waliigalaa",
   "mng_sec_questions": "Gaaffilee",
   "mng_show_more": "Dabalataa agarsiisi",
@@ -308,6 +309,7 @@
   "reference": "Referansii",
   "role_CourseCoordinator": "Qindeessaa Koorsii",
   "role_EventManager": "Qindeessaa Taateewwanii",
+  "role_FamilyAdmin": "Bulchaa Maatii",
   "role_QACounselor": "Gorsaa Gaaffii fi Deebii",
   "role_QAModerator": "Hogganaa Gaaffii fi Deebii",
   "role_ServiceAdmin": "Bulchaa Tajaajilaa",
@@ -344,5 +346,16 @@
   "fam_no_messages": "Ammaaf ergaan hin jiru",
   "fam_you": "Isin",
   "fam_year_n": "Waggaa {{n}}",
-  "fam_classes_pct": "Barnoota {{n}}%"
+  "fam_classes_pct": "Barnoota {{n}}%",
+  "fad_waiting_n": "Barattoonni waggaa tokkoffaa {{n}} ammaaf maatii hin qaban.",
+  "fad_waiting_none": "Barataan waggaa tokkoffaa maatii eeggatu hin jiru.",
+  "fad_all": "Maatiiwwan hundumaa",
+  "fad_none": "Ammaaf maatiin hin jiru.",
+  "fad_size": "Barattoota {{max}} keessaa {{n}}",
+  "fad_no_father": "abbaan hin jiru",
+  "fad_no_mother": "haadhi hin jirtu",
+  "fad_recent": "Raabsawwan dhiheenyaa",
+  "fad_no_dist": "Hanga ammaatti raabsi hin jiru.",
+  "fad_students_n": "Barattoota {{n}}",
+  "fad_undone": "deebifameera"
 }

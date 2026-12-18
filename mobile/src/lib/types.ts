@@ -374,3 +374,29 @@ export type MyFamily = {
   children: FamilyChild[]; // filled for a father, a mother or a manager
   siblings: FamilyChild[]; // filled for a child
 };
+
+// GET /api/admin-console/families/  (Family Admin and Super Admin: every family; those without both parents come first)
+export type AdminFamilyParent = { id: number; full_name: string; email: string };
+export type AdminFamily = {
+  id: number;
+  name: string;
+  member_count: number;
+  father: AdminFamilyParent | null;
+  mother: AdminFamilyParent | null;
+  religious_father: string;
+};
+
+// GET /api/admin-console/families/distribution/  (how many first-year students wait, and the last 10 distributions)
+export type DistributionBatch = {
+  id: number;
+  created_at: string;
+  created_by: string | null;
+  student_count: number;
+  undone_at: string | null; // filled when somebody pressed Undo
+};
+export type DistributionOverview = {
+  limit: number; // the biggest size a family may have
+  unassigned_count: number;
+  families: { id: number; name: string; member_count: number }[];
+  batches: DistributionBatch[];
+};

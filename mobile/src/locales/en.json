@@ -281,6 +281,7 @@
   "mng_sec_class_attendance": "Class attendance",
   "mng_sec_email": "Email status",
   "mng_sec_event_attendance": "Event attendance",
+  "mng_sec_families": "Families",
   "mng_sec_overview": "Overview",
   "mng_sec_questions": "Questions",
   "mng_show_more": "Show more",
@@ -308,6 +309,7 @@
   "reference": "Reference",
   "role_CourseCoordinator": "Course Coordinator",
   "role_EventManager": "Event Manager",
+  "role_FamilyAdmin": "Family Admin",
   "role_QACounselor": "QA Counselor",
   "role_QAModerator": "QA Moderator",
   "role_ServiceAdmin": "Service Admin",
@@ -344,5 +346,16 @@
   "fam_no_messages": "No messages yet",
   "fam_you": "You",
   "fam_year_n": "Year {{n}}",
-  "fam_classes_pct": "Classes {{n}}%"
+  "fam_classes_pct": "Classes {{n}}%",
+  "fad_waiting_n": "{{n}} first-year student(s) have no family yet.",
+  "fad_waiting_none": "No first-year student is waiting for a family.",
+  "fad_all": "All families",
+  "fad_none": "No families yet.",
+  "fad_size": "{{n}} of {{max}} students",
+  "fad_no_father": "no father",
+  "fad_no_mother": "no mother",
+  "fad_recent": "Recent distributions",
+  "fad_no_dist": "No distributions yet.",
+  "fad_students_n": "{{n}} student(s)",
+  "fad_undone": "undone"
 }

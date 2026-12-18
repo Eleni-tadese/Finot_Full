@@ -281,6 +281,7 @@
   "mng_sec_class_attendance": "የክፍል ተሳትፎ",
   "mng_sec_email": "የኢሜይል ሁኔታ",
   "mng_sec_event_attendance": "የዝግጅት ተሳትፎ",
+  "mng_sec_families": "ቤተሰቦች",
   "mng_sec_overview": "አጠቃላይ እይታ",
   "mng_sec_questions": "ጥያቄዎች",
   "mng_show_more": "ተጨማሪ አሳይ",
@@ -308,6 +309,7 @@
   "reference": "መለያ",
   "role_CourseCoordinator": "የኮርስ አስተባባሪ",
   "role_EventManager": "የዝግጅት አስተባባሪ",
+  "role_FamilyAdmin": "የቤተሰብ አስተዳዳሪ",
   "role_QACounselor": "የጥያቄና መልስ አማካሪ",
   "role_QAModerator": "የጥያቄና መልስ አወያይ",
   "role_ServiceAdmin": "የአገልግሎት አስተዳዳሪ",
@@ -344,5 +346,16 @@
   "fam_no_messages": "እስካሁን መልእክት የለም",
   "fam_you": "እርስዎ",
   "fam_year_n": "ዓመት {{n}}",
-  "fam_classes_pct": "ክፍል {{n}}%"
+  "fam_classes_pct": "ክፍል {{n}}%",
+  "fad_waiting_n": "{{n}} የመጀመሪያ ዓመት ተማሪ(ዎች) ገና ቤተሰብ የላቸውም።",
+  "fad_waiting_none": "ቤተሰብ የሚጠብቅ የመጀመሪያ ዓመት ተማሪ የለም።",
+  "fad_all": "ሁሉም ቤተሰቦች",
+  "fad_none": "ገና ቤተሰብ የለም።",
+  "fad_size": "ከ{{max}} ተማሪዎች {{n}}",
+  "fad_no_father": "አባት የለም",
+  "fad_no_mother": "እናት የለችም",
+  "fad_recent": "የቅርብ ጊዜ ስርጭቶች",
+  "fad_no_dist": "እስካሁን ስርጭት የለም።",
+  "fad_students_n": "{{n}} ተማሪ(ዎች)",
+  "fad_undone": "ተቀልብሷል"
 }

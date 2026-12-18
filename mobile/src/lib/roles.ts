@@ -15,10 +15,10 @@ export const ROLES = {
   eventManager: 'EventManager',
 } as const;
 
-// The roles that get tools in the Manage tab. FamilyAdmin is not in the list on purpose:
-// the plan (MOBILE_ROLES_PLAN.md) gives it no phone screen yet.
+// The roles that get tools in the Manage tab (FamilyAdmin joined in Phase 6 of MOBILE_PARITY_PLAN.md).
 export const STAFF_ROLES: readonly string[] = [
   ROLES.superAdmin,
+  ROLES.familyAdmin,
   ROLES.eventManager,
   ROLES.serviceAdmin,
   ROLES.courseCoordinator,
@@ -90,6 +90,14 @@ export const MANAGE_SECTIONS: ManageSection[] = [
     roles: [ROLES.qaModerator, ROLES.qaCounselor],
     step: 'R5',
     href: '/manage/questions',
+  },
+  {
+    key: 'families',
+    label: 'mng_sec_families',
+    icon: 'groups',
+    roles: [ROLES.familyAdmin, ROLES.superAdmin],
+    step: 'P6',
+    href: '/manage/families',
   },
 ];
 
