@@ -446,5 +446,20 @@
   "adm_remove": "Baasi",
   "adm_search_users": "Maqaa ykn imeeliin barbaadi...",
   "adm_no_users": "Fayyadamaan barbaacha keessan wajjin walsimu hin jiru.",
-  "fad_parents": "Abbootii fi haadholii"
+  "fad_parents": "Abbootii fi haadholii",
+  "fp_title": "Abbootaa fi haadholii moggaasaa",
+  "fp_fill": "Ofumaan guuti",
+  "fp_clear": "Filannoo haqi",
+  "fp_save": "Filannoo {{n}} olkaa'i",
+  "fp_saved": "Maatiin {{n}} olkaa'ameera.",
+  "fp_failed": "Kunneen hin olkaa'aman:",
+  "fp_fathers": "Abbootii (dhiirota)",
+  "fp_mothers": "Haadholii (dubartoota)",
+  "fp_counts": "Maatiin {{f}} barbaadu · {{p}} bilisa",
+  "fp_short": "Namoonni bilisa gahaa hin jiran: dabalataan {{n}} barbaachisa. Barattoota waggaa 2ffaa fi isaa ol jiraniif gahee kennaa.",
+  "fp_put_in": "Maatii keessa galchi",
+  "fp_hint": "Namoonni bilisa abbaa/haadha ta'uu danda'an qofa tarreeffamaniiru: saala sirrii, waggaa 2ffaa fi isaa ol, eebbifamaa hin taane, maatii keessa hin jirre. “Ofumaan guuti” yaada kennuu qofa; osoo olkaa'uu dura filannoo kamiyyuu jijjiiruu dandeessa.",
+  "fad_no_choice": "Maatii malee (filannoo kaasi)",
+  "fad_none_free": "Filannoo kanaaf maatiin bilisa ta'e hin jiru.",
+  "fad_parents_done": "Maatiin hundi abbaa fi haadha qaba."
 }

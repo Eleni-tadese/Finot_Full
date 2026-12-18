@@ -120,6 +120,7 @@ export default function ManageFamilies() {
       <Card style={styles.card}>
         <AppText variant="heading">{t('fad_parents')}</AppText>
         <AppButton kind="outline" text={t('pc_title')} onPress={() => router.push('/manage/family-pool' as never)} />
+        <AppButton kind="outline" text={t('fp_title')} onPress={() => router.push('/manage/family-parents' as never)} />
       </Card>
 
       <AppText variant="heading" style={styles.section}>

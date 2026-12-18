@@ -471,3 +471,19 @@ export type PoolPerson = { id: number; full_name: string; email: string; gender:
 // A chosen person: SELECTED = waits for the training, TRAINED = may be named father or mother.
 export type PoolChosen = PoolPerson & { status: 'SELECTED' | 'TRAINED'; note: string; assigned: boolean; selected_by: string };
 export type ParentPool = { chosen: PoolChosen[]; suggestions: PoolPerson[] };
+
+// --- Naming fathers and mothers (Phase 6d) ---
+// GET families/parents/candidates/ : the TRAINED people who are free (men = fathers, women = mothers).
+export type ParentCandidate = { id: number; full_name: string; email: string; year: number; department: string };
+export type ParentCandidates = {
+  fathers: ParentCandidate[];
+  mothers: ParentCandidate[];
+  families_without_father: number;
+  families_without_mother: number;
+};
+// POST families/parents/assign/ : one line per family; a refused line does not stop the others.
+export type AssignParentsResult = {
+  applied: number;
+  failed: number;
+  results: { family_id: number | null; family_name: string; ok: boolean; errors: Record<string, string> }[];
+};

@@ -446,5 +446,20 @@
   "adm_remove": "Remove",
   "adm_search_users": "Search by name or email...",
   "adm_no_users": "No users match your search.",
-  "fad_parents": "Fathers and mothers"
+  "fad_parents": "Fathers and mothers",
+  "fp_title": "Name the fathers and mothers",
+  "fp_fill": "Fill automatically",
+  "fp_clear": "Clear choices",
+  "fp_save": "Save {{n}} choice(s)",
+  "fp_saved": "{{n}} family(ies) saved.",
+  "fp_failed": "These were not saved:",
+  "fp_fathers": "Fathers (men)",
+  "fp_mothers": "Mothers (women)",
+  "fp_counts": "{{f}} families need one · {{p}} free",
+  "fp_short": "Not enough free people: {{n}} more are needed. Give the role to more students in year 2 or above.",
+  "fp_put_in": "Put in family",
+  "fp_hint": "Only free people who may be parents are listed: the right gender, year 2 or above, not a graduate, not already in a family. “Fill automatically” only proposes: you can change any choice before you save.",
+  "fad_no_choice": "No family (take the choice away)",
+  "fad_none_free": "No family is free for this choice.",
+  "fad_parents_done": "Every family has a father and a mother."
 }
