@@ -612,3 +612,17 @@ export type StudentCard = {
   family: string | null;
   choice?: { priority: number; skills: string; reason: string } | null;
 };
+
+// --- Q&A, Phase 4 ---
+// GET /api/qa/questions/unanswered/  (QA Moderator: approved public questions with no approved answer for over a week)
+export type StaleQuestion = {
+  id: string;
+  display_name: string;
+  category: string;
+  question_body: string;
+  created_at: string;
+  days_waiting: number;
+  pending_answers: number; // answers already written that wait for approval
+};
+// GET /api/qa/questions/my-contributions/ -> { questions, answers }: everything I asked and answered
+export type MyAnswer = { id: number; question: string; display_name: string; answer_body: string; created_at: string; is_approved: boolean };
