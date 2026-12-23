@@ -127,7 +127,7 @@
   "m_see_given": "See what you have given",
   "m_see_my_donations": "See my donations",
   "m_semester": "{{year}} · Semester {{n}}",
-  "m_setup_required": "Finish your account set-up on the Finot website first (write your name, confirm your email, choose a password).",
+  "m_setup_required": "Finish your account first: write your name, confirm your email and choose a password. Tap the card below.",
   "m_signin_lead": "Sign in with the email and password you use on the Finot website.",
   "m_signing_in": "Signing in... the first time can take up to a minute.",
   "m_something_wrong": "Something went wrong. Try again.",
