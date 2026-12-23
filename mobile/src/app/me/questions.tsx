@@ -180,7 +180,7 @@ export default function MyQuestions() {
             {active.error && items.length === 0 ? <ErrorView message={active.error.message} onRetry={active.retry} /> : null}
           </View>
         }
-        ListEmptyComponent={firstLoad || active.error ? null : <EmptyView icon="forum" message={emptyText} />}
+        ListEmptyComponent={firstLoad || active.error ? undefined : <EmptyView icon="forum" message={emptyText} />}
         renderItem={({ item: q }) => {
           const mineQ = q.user !== null && q.user === user?.id;
           const isOpen = open === q.id;
