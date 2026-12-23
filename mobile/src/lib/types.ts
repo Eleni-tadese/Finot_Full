@@ -14,7 +14,17 @@ export type TokenPair = {
 };
 
 // The account set-up block of the signed-in user (login slips, step 7)
-export type SetupStatus = Record<string, unknown>;
+// The state of a login slip's account (null for accounts that never had a slip). See GET /api/account/status/.
+export type SetupStatus = {
+  pending: boolean; // the set-up is not finished
+  expired: boolean; // the slip's days are over
+  required: boolean; // every other page is closed until the missing step is done
+  needs_name: boolean;
+  must_replace_password: boolean;
+  days_left: number;
+  needs_email: boolean; // still the temporary email of the slip
+  needs_password: boolean; // still the password of the slip
+};
 
 // GET /auth/users/me/  (step 5)
 export type User = {
@@ -46,7 +56,19 @@ export type StudentProfile = {
   dorm_block: number | null;
   dorm_room: number | null;
   status: 'IN_CAMPUS' | 'GRADUATED' | string;
+  // the rest is filled in on the Edit profile screen
+  can_choose_year?: boolean; // a slip student may still choose the year once
+  department_is_stage?: boolean;
+  sms_opt_in?: boolean;
+  emergency_name?: string | null;
+  emergency_phone?: string | null;
+  emergency_relation?: string | null;
+  previous_church?: string | null;
+  activity_serving?: string | null;
+  confession_father?: string | null;
 };
+// GET /api/student/departments/  (the Super Admin's list; a "stage" such as Pre-Engineering leads to real departments)
+export type Department = { id: number; name: string; years: number; is_stage: boolean; leads_to: number[] };
 
 // Lists from the server come in pages of 20: { count, next, previous, results }
 export type Paginated<T> = {

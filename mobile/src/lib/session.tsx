@@ -15,6 +15,8 @@ type SessionValue = {
   // Throws an ApiError when the server says no (wrong password, server down...).
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => void;
+  // Ask the server again who we are (after the name, the email or the roles changed).
+  reloadUser: () => Promise<void>;
 };
 
 // A context is a box that any screen can read from, without passing props down screen by screen.
@@ -99,6 +101,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     clearTokens(); // forget the keys on the phone as well
   }
 
+  async function reloadUser() {
+    if (!tokens) return;
+    setUser(await apiRequest<User>('/auth/users/me/', { token: tokens.access }));
+  }
+
   const value: SessionValue = {
     user,
     accessToken: tokens?.access ?? null,
@@ -106,6 +113,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     isLoading,
     signIn,
     signOut,
+    reloadUser,
   };
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

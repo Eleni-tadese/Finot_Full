@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import type { TFunction } from 'i18next';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
@@ -45,6 +46,13 @@ export default function ProfileScreen() {
   const { data: profile, error, loading, refreshing, reload, retry } =
     useApi<StudentProfile>('/api/student/profiles/me/');
 
+  // Coming back from Edit profile or Account: show the new values.
+  useFocusEffect(
+    useCallback(() => {
+      reload();
+    }, [reload]),
+  );
+
   // The three states, in order: loading, error, then the real screen.
   if (loading && !profile) {
     return (
@@ -58,6 +66,14 @@ export default function ProfileScreen() {
     return (
       <Screen title={t('profile')}>
         <ErrorView message={friendlyMessage(error.status, error.body, error.message, t)} onRetry={retry} />
+        {/* a slip student who has not finished the account: the Account page is the way out, here in the app */}
+        <Card style={styles.linkRow} onPress={() => router.push('/me/account' as never)}>
+          <IconBadge name="lock" size={40} />
+          <View style={styles.rowText}>
+            <AppText variant="bodyStrong">{t('acc_finish_title')}</AppText>
+          </View>
+          <MaterialIcons name="chevron-right" size={22} color={brand.muted} />
+        </Card>
         <SignOutButton onPress={signOut} />
       </Screen>
     );
@@ -88,6 +104,24 @@ export default function ProfileScreen() {
           text={profile.status === 'GRADUATED' ? t('m_graduate') : t('in_campus')}
           tone={profile.status === 'GRADUATED' ? 'amber' : 'green'}
         />
+      </Card>
+
+      <Card style={styles.linkRow} onPress={() => router.push('/me/profile-edit' as never)}>
+        <IconBadge name="edit" size={40} />
+        <View style={styles.rowText}>
+          <AppText variant="bodyStrong">{t('edit_profile')}</AppText>
+        </View>
+        <MaterialIcons name="chevron-right" size={22} color={brand.muted} />
+      </Card>
+      <Card style={styles.linkRow} onPress={() => router.push('/me/account' as never)}>
+        <IconBadge name="lock" size={40} />
+        <View style={styles.rowText}>
+          <AppText variant="bodyStrong">{t('acc_title')}</AppText>
+          <AppText variant="caption" color={brand.muted}>
+            {t('acc_desc')}
+          </AppText>
+        </View>
+        <MaterialIcons name="chevron-right" size={22} color={brand.muted} />
       </Card>
 
       <AppText variant="heading" style={styles.section}>

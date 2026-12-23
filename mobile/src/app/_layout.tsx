@@ -91,6 +91,8 @@ function RootNavigator() {
         <Stack.Screen name="(app)" />
         {/* The donation screens open on top of the tabs */}
         <Stack.Screen name="donate" />
+        {/* The student's own pages (account, edit profile...) open on top of the tabs too */}
+        <Stack.Screen name="me" />
         {/* My family: opens on top of the tabs, with a back arrow */}
         <Stack.Screen
           name="family"
