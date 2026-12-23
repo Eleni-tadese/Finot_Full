@@ -18,6 +18,8 @@ export default function MeLayout() {
       }}>
       <Stack.Screen name="account" options={{ title: t('acc_title') }} />
       <Stack.Screen name="profile-edit" options={{ title: t('edit_profile') }} />
+      <Stack.Screen name="questions" options={{ title: t('community_questions') }} />
+      <Stack.Screen name="ask" options={{ title: t('ask_question') }} />
       <Stack.Screen name="groups" options={{ title: t('service_groups') }} />
       <Stack.Screen name="group" options={{ title: t('service_groups') }} />
       <Stack.Screen name="group-choices" options={{ title: t('select_preferences') }} />

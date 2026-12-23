@@ -658,3 +658,18 @@ export type MyMembership = {
   max_groups?: number;
   memberships?: { service_group_id: number; service_group_name: string; role: string; status: string }[];
 };
+
+// --- Q&A for a student: GET /api/qa/questions/ (public, approved), .../private-inbox/, .../my-contributions/ ---
+export type QaAnswer = { id: number; question: string; responder: number | null; display_name: string; answer_body: string; created_at: string; is_approved: boolean };
+export type QaQuestion = {
+  id: string;
+  user: number | null; // who asked (null for a visitor)
+  display_name: string; // the nickname shown
+  category: string;
+  question_body: string;
+  visibility: 'PUBLIC' | 'PRIVATE';
+  answer_count: number;
+  created_at: string;
+  is_approved: boolean;
+  answers: QaAnswer[];
+};
