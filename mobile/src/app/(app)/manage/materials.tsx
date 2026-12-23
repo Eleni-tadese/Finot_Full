@@ -24,11 +24,12 @@ type Kind = 'file' | 'link';
 // add a file or a link, change the title / description / file / link, delete.
 // ?curriculum=<id of the course in the curriculum> : materials belong to the course itself, not to one semester,
 // so next year's students see them too.
+// ?group=<service group id> (Phase 3, the Service Admin): the same screen for the materials of a service group.
 export default function ManageMaterials() {
   const { t } = useTranslation();
   const { accessToken } = useSession();
-  const { curriculum, title } = useLocalSearchParams<{ curriculum: string; title?: string }>();
-  const list = useApi<Paginated<Material>>(`${BASE}?type=COURSE&course=${curriculum}`);
+  const { curriculum, group, title } = useLocalSearchParams<{ curriculum?: string; group?: string; title?: string }>();
+  const list = useApi<Paginated<Material>>(group ? `${BASE}?type=SERVICE&service_group=${group}` : `${BASE}?type=COURSE&course=${curriculum}`);
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Material | null>(null);
@@ -96,8 +97,13 @@ export default function ManageMaterials() {
     try {
       const fields: Record<string, string> = { title: name.trim(), description: description.trim() };
       if (!editing) {
-        fields.material_type = 'COURSE';
-        fields.course = curriculum;
+        if (group) {
+          fields.material_type = 'SERVICE';
+          fields.service_group = group;
+        } else {
+          fields.material_type = 'COURSE';
+          fields.course = curriculum ?? '';
+        }
       }
       const path = editing ? `${BASE}${editing.id}/` : BASE;
       const method = editing ? 'PATCH' : 'POST';
@@ -161,7 +167,7 @@ export default function ManageMaterials() {
   const materials = list.data?.results ?? [];
 
   return (
-    <Screen title={t('materials')} subtitle={title ?? t('course_materials_description')} onRefresh={list.reload} refreshing={list.refreshing}>
+    <Screen title={t('materials')} subtitle={title ?? (group ? t('group_materials_description') : t('course_materials_description'))} onRefresh={list.reload} refreshing={list.refreshing}>
       {!formOpen ? <AppButton text={t('upload_material')} disabled={busy} onPress={openNew} /> : null}
 
       {note ? (

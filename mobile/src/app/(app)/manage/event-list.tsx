@@ -1,4 +1,4 @@
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, FlatList, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -26,13 +26,17 @@ const FILTERS: StatusFilter[] = ['ALL', 'UPCOMING', 'ONGOING', 'COMPLETED'];
 // Phase 2 (Event Manager, Super Admin): the website's "Global Events" page: every event with its details,
 // create, edit, delete, the attendance and its Excel file, and the attendance insights.
 // An Event Manager sees and changes only the events THEY created (the server enforces it; the app only hides buttons).
+// With ?group=<id> (Phase 3, the Service Admin) the same screen is the group's "Events" tab: only that group's
+// events, and new events belong to the group.
 export default function ManageEventList() {
   const { t } = useTranslation();
   const router = useRouter();
   const { user, accessToken } = useSession();
+  const { group } = useLocalSearchParams<{ group?: string }>();
+  const groupId = group ? Number(group) : null;
   const superAdmin = hasRole(user, ROLES.superAdmin);
   // somebody who is ONLY an Event Manager gets their own events; the others get everything they may see
-  const ownOnly = hasRole(user, ROLES.eventManager) && !superAdmin && !hasRole(user, ROLES.serviceAdmin);
+  const ownOnly = !groupId && hasRole(user, ROLES.eventManager) && !superAdmin && !hasRole(user, ROLES.serviceAdmin);
   const events = usePaginated<ServiceEvent>(ownOnly ? '/api/service/events/my-events/' : '/api/service/events/');
   const [filter, setFilter] = useState<StatusFilter>('ALL');
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
@@ -47,10 +51,16 @@ export default function ManageEventList() {
     }, [reload]),
   );
 
-  const shown = useMemo(() => (filter === 'ALL' ? events.items : events.items.filter((e) => e.status === filter)), [events.items, filter]);
-  const count = (s: StatusFilter) => events.items.filter((e) => e.status === s).length;
+  // The server sends general events too: for a group we keep only the group's own.
+  const mine = useMemo(() => (groupId ? events.items.filter((e) => e.service_group === groupId) : events.items), [events.items, groupId]);
+  const shown = useMemo(() => (filter === 'ALL' ? mine : mine.filter((e) => e.status === filter)), [mine, filter]);
+  const count = (s: StatusFilter) => mine.filter((e) => e.status === s).length;
 
-  const canEdit = (e: ServiceEvent) => superAdmin || (hasRole(user, ROLES.eventManager) && e.created_by === user?.id);
+  const canEdit = (e: ServiceEvent) =>
+    superAdmin ||
+    (hasRole(user, ROLES.eventManager) && e.created_by === user?.id) ||
+    // a Service Admin changes the events of the group they manage, never a general event
+    (groupId !== null && hasRole(user, ROLES.serviceAdmin) && e.service_group === groupId);
 
   // "Year 1, 2 · Women · Software Engineering", or "" when the event is for everyone.
   const audience = (e: ServiceEvent) =>
@@ -100,10 +110,13 @@ export default function ManageEventList() {
         onEndReachedThreshold={0.5}
         ListHeaderComponent={
           <View style={styles.header}>
-            <AppButton text={t('create_global_event')} onPress={() => router.push('/manage/event-form' as never)} />
-            <ExportButton path="events/" fileName="events.xlsx" />
+            <AppButton
+              text={groupId ? t('create_group_event') : t('create_global_event')}
+              onPress={() => router.push((groupId ? `/manage/event-form?group=${groupId}` : '/manage/event-form') as never)}
+            />
+            {groupId ? null : <ExportButton path="events/" fileName="events.xlsx" />}
             <AppButton kind="outline" text={`${t('ins_title')} ${showInsights ? '▲' : '▼'}`} onPress={() => setShowInsights(!showInsights)} />
-            {showInsights ? <AttendanceInsights path={`/api/attendance/insights/events/?scope=${ownOnly ? 'mine' : 'all'}`} course={false} /> : null}
+            {showInsights ? <AttendanceInsights path={`/api/attendance/insights/events/?scope=${groupId ? `group&group_id=${groupId}` : ownOnly ? 'mine' : 'all'}`} course={false} /> : null}
             {note ? (
               <Card style={{ borderColor: note.ok ? brand.success : brand.danger, borderWidth: 1.5 }}>
                 <AppText variant="bodyStrong" color={note.ok ? brand.success : brand.danger}>
@@ -122,7 +135,7 @@ export default function ManageEventList() {
             </View>
           </View>
         }
-        ListEmptyComponent={<EmptyView icon="event-busy" message={events.items.length === 0 ? t('no_events_created') : t('no_events_match')} />}
+        ListEmptyComponent={<EmptyView icon="event-busy" message={mine.length === 0 ? t('no_events_created') : t('no_events_match')} />}
         renderItem={({ item }) => {
           const chip = eventStatusChip(item.status, t);
           const who = audience(item);

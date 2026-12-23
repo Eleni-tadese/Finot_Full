@@ -551,3 +551,64 @@ export type Insights = {
   average_rate: number | null;
   last_n: number;
 };
+
+// --- Service Admin (Phase 3) ---
+// GET /api/service/groups/my-group/  (the group this person manages; 404 = none). With ?raw=1 on groups/<id>/ the
+// texts come back as written (the "main" text), not translated: that is what the editor works with.
+export type ManagedGroup = {
+  id: number;
+  name: string;
+  summary: string | null;
+  description: string | null;
+  activities: string | null;
+  requirements: string | null;
+  commitment: string | null;
+  contact_info: string | null;
+  photo: string | null;
+  video_url: string | null;
+  admin_name: string | null;
+  member_count: number;
+  updated_at?: string;
+};
+// GET /api/service/groups/<id>/applicants/  (who chose the group, and its members)
+export type GroupPersonFacts = {
+  student_id: number;
+  full_name: string;
+  email: string;
+  gender: 'M' | 'F' | null;
+  batch_year: number | null;
+  department: string;
+  dorm_block: number | null;
+  section: number | null;
+  student_status?: 'IN_CAMPUS' | 'GRADUATED' | null;
+};
+export type GroupApplicant = GroupPersonFacts & {
+  priority: number; // 1 = their first choice
+  skills: string;
+  reason: string;
+  current_groups: { id: number; name: string }[];
+  at_limit: boolean; // already in 2 groups: cannot be accepted
+};
+export type GroupMember = GroupPersonFacts & { role: string; status: string; joined_at: string };
+// GET /api/service/groups/<id>/students/<student id>/  (what a group's admin may know about one student)
+export type StudentCard = {
+  id: number;
+  full_name: string;
+  email: string;
+  gender: 'M' | 'F' | null;
+  is_active: boolean;
+  date_joined: string;
+  batch_year: number | null;
+  department: string;
+  student_status: string | null;
+  dorm_block: number | null;
+  dorm_room: number | null;
+  section: number | null;
+  personal_phone: string;
+  telegram_username: string;
+  previous_church: string;
+  activity_serving: string;
+  service_groups: string[];
+  family: string | null;
+  choice?: { priority: number; skills: string; reason: string } | null;
+};

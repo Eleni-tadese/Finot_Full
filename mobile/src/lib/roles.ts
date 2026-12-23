@@ -68,6 +68,14 @@ export const MANAGE_SECTIONS: ManageSection[] = [
     href: '/manage/event-list',
   },
   {
+    key: 'group',
+    label: 'mng_sec_group',
+    icon: 'diversity-3',
+    roles: [ROLES.serviceAdmin],
+    step: 'P3',
+    href: '/manage/group',
+  },
+  {
     key: 'class-attendance',
     label: 'mng_sec_class_attendance',
     icon: 'fact-check',

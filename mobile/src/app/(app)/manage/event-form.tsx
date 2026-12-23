@@ -171,10 +171,10 @@ export default function EventForm() {
   const preview = photo ? photo.uri : oldPhoto;
 
   return (
-    <Screen title={editing ? t('edit_event') : t('new_global_event')}>
-      {!editing && !group ? (
+    <Screen title={editing ? t('edit_event') : group ? t('new_group_event') : t('new_global_event')}>
+      {!editing ? (
         <Card>
-          <AppText color={brand.primary}>{t('global_event_info')}</AppText>
+          <AppText color={brand.primary}>{group ? t('group_event_info') : t('global_event_info')}</AppText>
         </Card>
       ) : null}
 
