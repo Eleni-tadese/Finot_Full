@@ -106,6 +106,16 @@ export default function ManageDays() {
                 {t('attendance_report')}
               </AppText>
             </Pressable>
+            {/* materials belong to the course in the curriculum (its id comes with the course details) */}
+            {detail.data ? (
+              <Pressable
+                style={styles.outline}
+                onPress={() => router.push({ pathname: '/manage/materials', params: { curriculum: detail.data!.course_details.id, title: title ?? '' } } as never)}>
+                <AppText variant="bodyStrong" color={brand.primary}>
+                  {t('materials')}
+                </AppText>
+              </Pressable>
+            ) : null}
             {!completed ? (
               <View style={styles.row}>
                 <Pressable
