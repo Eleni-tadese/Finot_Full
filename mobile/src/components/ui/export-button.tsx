@@ -10,7 +10,8 @@ import { useTranslation } from 'react-i18next';
 
 // "Export to Excel": the same server files as the website's button, then the phone's Share window.
 // `path` is the address under /api/analytics/export/ ; `fileName` is the name on the phone.
-export function ExportButton({ path, fileName, disabled = false }: { path: string; fileName: string; disabled?: boolean }) {
+// `label` replaces the words "Export to Excel" when a screen has more than one export.
+export function ExportButton({ path, fileName, disabled = false, label }: { path: string; fileName: string; disabled?: boolean; label?: string }) {
   const { t } = useTranslation();
   const { accessToken } = useSession();
   const [busy, setBusy] = useState(false);
@@ -30,7 +31,7 @@ export function ExportButton({ path, fileName, disabled = false }: { path: strin
 
   return (
     <View style={{ gap: 4 }}>
-      <AppButton kind="outline" text={busy ? t('exporting') : t('export_excel')} disabled={disabled || busy} onPress={run} />
+      <AppButton kind="outline" text={busy ? t('exporting') : (label ?? t('export_excel'))} disabled={disabled || busy} onPress={run} />
       {failed ? (
         <AppText variant="caption" color={brand.danger}>
           {t('export_failed')}

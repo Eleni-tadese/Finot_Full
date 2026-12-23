@@ -18,6 +18,8 @@ export default function ManageLayout() {
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="events" options={{ title: t('mng_sec_event_attendance') }} />
       <Stack.Screen name="room" options={{ title: t('mng_room_title') }} />
+      <Stack.Screen name="event-list" options={{ title: t('global_events') }} />
+      <Stack.Screen name="event-form" options={{ title: t('mng_sec_events') }} />
       <Stack.Screen name="courses" options={{ title: t('mng_sec_class_attendance') }} />
       <Stack.Screen name="days" options={{ title: t('mng_days_title') }} />
       <Stack.Screen name="day-form" options={{ title: t('mng_day_form_title') }} />

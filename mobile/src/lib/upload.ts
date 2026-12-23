@@ -24,8 +24,9 @@ export function checkMaterialFile(file: File): FileProblem | null {
 }
 
 // Open the phone's file chooser. Returns the chosen file, or null when the person closed it.
-export async function pickFile(): Promise<File | null> {
-  const picked = await File.pickFileAsync();
+// mimeTypes narrows what can be chosen, for example 'image/*' for pictures only.
+export async function pickFile(mimeTypes?: string | string[]): Promise<File | null> {
+  const picked = await File.pickFileAsync(mimeTypes ? { mimeTypes } : undefined);
   return picked.canceled ? null : picked.result;
 }
 
@@ -42,13 +43,14 @@ export async function uploadFile<T>(
   fields: Record<string, string>,
   token: string | null,
   onProgress?: (percent: number) => void,
+  fieldName = 'file', // the name the server gives the file: "file" for a material, "photo" for an event's image
 ): Promise<T> {
   let result;
   try {
     result = await file.upload(`${API_URL}${path}`, {
       httpMethod: method,
       uploadType: UploadType.MULTIPART,
-      fieldName: 'file',
+      fieldName,
       mimeType: file.type || undefined,
       parameters: fields,
       headers: { Accept: 'application/json', ...(token ? { Authorization: `JWT ${token}` } : {}) },

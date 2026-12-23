@@ -70,6 +70,11 @@ export type ServiceEvent = {
   place_url: string | null;
   service_group: number | null; // null = an event for everyone
   service_group_name: string | null;
+  created_by?: number; // user id of the person who made the event
+  // Who the event is for. All three empty = everyone.
+  audience_years?: number[];
+  audience_gender?: '' | 'M' | 'F';
+  audience_departments?: string[];
   can_take_attendance?: boolean; // true when the server lets THIS person take attendance for the event
 };
 

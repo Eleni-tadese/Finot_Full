@@ -61,3 +61,10 @@ export function plainDate(dateText: string): string {
 export function etToday(): string {
   return new Date(Date.now() + OFFSET_MS).toISOString().slice(0, 10);
 }
+
+// A moment as the date and the clock time people in Ethiopia see: { date: "2026-10-14", time: "14:30" }.
+// Used by the event form: the server reads a time without a zone ("2026-10-14T14:30") as Ethiopian time.
+export function etParts(iso?: string): { date: string; time: string } {
+  const text = (iso ? shifted(iso) : new Date(Date.now() + OFFSET_MS)).toISOString();
+  return { date: text.slice(0, 10), time: text.slice(11, 16) };
+}
