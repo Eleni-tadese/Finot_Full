@@ -144,6 +144,7 @@ export default function HomeScreen() {
         <Tile icon="notifications" label={t('notifications')} badge={count} onPress={() => router.push('/notifications')} />
         <Tile icon="volunteer-activism" label={t('donate')} onPress={() => router.push('/donate')} />
         <Tile icon="groups" label={t('fam_title')} onPress={() => router.push('/family')} />
+        <Tile icon="diversity-3" label={t('service_groups')} onPress={() => router.push('/me/groups' as never)} />
         <Tile icon="person" label={t('my_profile')} onPress={() => router.push('/profile')} />
       </View>
     </Screen>

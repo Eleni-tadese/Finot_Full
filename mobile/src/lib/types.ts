@@ -648,3 +648,13 @@ export type StaleQuestion = {
 };
 // GET /api/qa/questions/my-contributions/ -> { questions, answers }: everything I asked and answered
 export type MyAnswer = { id: number; question: string; display_name: string; answer_body: string; created_at: string; is_approved: boolean };
+
+// --- Service groups for a student ---
+// GET /api/service/selections/  (my three choices; 1 = first choice)
+export type GroupSelection = { id: number; service_group: number; service_group_name?: string; priority: number; skills: string | null; reason: string | null };
+// GET /api/service/groups/my-membership/  (404 = in no group). role "ADMIN" = I run a group, which is not joining one.
+export type MyMembership = {
+  role: string;
+  max_groups?: number;
+  memberships?: { service_group_id: number; service_group_name: string; role: string; status: string }[];
+};
