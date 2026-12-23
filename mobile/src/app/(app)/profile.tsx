@@ -163,6 +163,14 @@ export default function ProfileScreen() {
         <MaterialIcons name="chevron-right" size={22} color={brand.muted} />
       </Card>
 
+      <Card style={styles.linkRow} onPress={() => router.push('/donate/profile' as never)}>
+        <IconBadge name="insights" size={40} />
+        <View style={styles.rowText}>
+          <AppText variant="bodyStrong">{t('my_donation_profile')}</AppText>
+        </View>
+        <MaterialIcons name="chevron-right" size={22} color={brand.muted} />
+      </Card>
+
       <SignOutButton onPress={signOut} />
     </Screen>
   );

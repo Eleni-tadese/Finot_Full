@@ -32,6 +32,7 @@ export default function DonateLayout() {
         }}
       />
       <Stack.Screen name="history" options={{ title: t('m_my_donations') }} />
+      <Stack.Screen name="profile" options={{ title: t('my_donation_profile') }} />
     </Stack>
   );
 }
