@@ -789,3 +789,55 @@ export type SubAdminRole = {
   min_year?: number | null;
   members: { id: number; full_name: string; email: string; is_active: boolean }[];
 };
+
+// --- Super Admin: private Q&A (Phase 5f) ---
+// GET /api/admin-console/qa/counselors/ : each counselor, what they answer, and how many questions they hold
+export type Counselor = { id: number; full_name: string; email: string; specializations: Specialization[]; assigned_count: number };
+// GET /api/qa/questions/counselor-queue/ as the Super Admin sees it (every private question, with its assignment)
+export type AdminPrivateQuestion = {
+  id: string;
+  category: string;
+  question_body: string;
+  created_at: string;
+  asker_name: string | null;
+  specialization: Specialization | null; // the kind of counselor the category asks for
+  assigned_to: { id: number; name: string }[];
+  needs_assignment: boolean; // nobody can see it until a counselor is assigned
+  answer_count: number;
+};
+
+// --- Super Admin: donations report (Phase 5f): GET /api/admin-console/donations/ (a page of rows + a summary) ---
+export type DonationRow = {
+  id: number;
+  date: string;
+  donor: string;
+  kind: 'student' | 'guest';
+  email: string;
+  fund: string;
+  fund_label: string;
+  amount: number | string;
+  currency: string;
+  status: 'PENDING' | 'COMPLETED' | 'FAILED';
+  reference: string;
+};
+export type DonationsSummary = { collected: number | string; completed: number; pending: number; failed: number; by_fund: { key: string; label: string; amount: number | string }[] };
+
+// --- Super Admin: messages (Phase 5f) ---
+// GET /api/admin-console/sms/settings/
+export type SmsSettings = { enabled: boolean; monthly_limit: number; sent_this_month: number; remaining_this_month: number };
+// GET /api/admin-console/sms/logs/?status=  (one text message that was sent, or why it was not)
+export type SmsLogRow = { id: number; created_at: string; user: string | null; phone: string; trigger: string; status: 'SENT' | 'FAILED' | 'LIMIT_REACHED' | 'INVALID_PHONE'; provider: string; error: string };
+// GET /api/admin-console/email/outbox/?status=  (one email waiting in, or gone from, the outbox)
+export type EmailOutboxRow = {
+  id: number;
+  created_at: string;
+  sent_at: string | null;
+  user: string | null;
+  email: string;
+  kind: string;
+  event: string | null;
+  subject: string;
+  status: 'WAITING' | 'SENT' | 'FAILED' | 'SKIPPED';
+  attempts: number;
+  error: string;
+};
