@@ -764,3 +764,19 @@ export type AdminGroup = {
   member_count: number | null;
   updated_at: string;
 };
+
+// --- Super Admin: courses (Phase 5d) ---
+// GET /api/course/curriculums/ : a course as it is taught every year to one batch (year of study)
+export type Curriculum = { id: string; title: string; description: string | null; batch_year: number; is_active: boolean };
+// GET /api/course/semester-courses/ : a curriculum opened for one year and semester
+export type SemesterCourseRow = {
+  id: string;
+  course: string; // the curriculum's id
+  course_details: Curriculum;
+  academic_year: number;
+  semester: number;
+  coordinators: number[];
+  coordinators_details: { id: number; first_name: string; middle_name?: string; last_name: string; email: string }[];
+  enrollment_count?: number;
+  status?: 'PLANNED' | 'OPEN' | 'COMPLETED';
+};

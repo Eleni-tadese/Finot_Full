@@ -108,6 +108,14 @@ export const MANAGE_SECTIONS: ManageSection[] = [
     href: '/manage/groups-admin',
   },
   {
+    key: 'courses-admin',
+    label: 'crs_title',
+    icon: 'menu-book',
+    roles: [ROLES.superAdmin],
+    step: 'P5',
+    href: '/manage/courses-admin',
+  },
+  {
     key: 'departments',
     label: 'dep_title',
     icon: 'account-balance',
