@@ -234,7 +234,7 @@
   "mng_ov_total": "In total",
   "mng_ov_upcoming": "Upcoming",
   "mng_ov_users": "People",
-  "mng_over_note": "The event is over, so attendance cannot be reopened. To correct someone, use Mark present in People, or Mark attendance on the website.",
+  "mng_over_note": "The event is over, so attendance cannot be reopened. To correct someone, use Mark present in People.",
   "mng_plan_add": "Add",
   "mng_plan_create": "Create {{n}} class day(s)",
   "mng_plan_created": "{{n}} class day(s) created. {{s}} already existed.",
