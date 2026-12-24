@@ -79,7 +79,33 @@ A few ideas the code follows:
 - **Texts in three languages.** English, Amharic and Afaan Oromoo, the same words as the website wherever
   the website has them.
 
+## Build it
+
+**As a web page** (the same app in a browser):
+
+```bash
+npx expo export -p web        # writes the folder dist/
+```
+
+`dist/` is a one-page app (`web.output` is `single` in `app.json`), so the host must answer every address with
+`index.html`; `public/_redirects` does that on Cloudflare Pages and Netlify. The API server must list the page's
+address in `CORS_ALLOWED_ORIGINS`.
+
+Files named `*.web.ts` / `*.web.tsx` are the browser twins of phone-only pieces (secure storage, the native tab
+bar, the Share window, the file chooser, the date and time dialogs). Expo picks them by itself.
+
+**As an Android file (APK)** with EAS Build, which builds in the cloud:
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest build -p android --profile preview    # ends with a link to the APK
+```
+
+The `preview` profile in `eas.json` produces an APK that installs directly.
+
 ## Status
 
-Every screen in the table above is written, type-checked and bundled. Testing on real phones is in
-progress, so expect fixes. An installable build (APK) is not published yet.
+Every screen in the table above is written, type-checked and bundled. The web build was tested with an automatic
+browser against a throw-away server: every screen opened as each role, and the main actions of each role were
+pressed and checked. The camera scan, the phone's Share window and the phone's own dialogs can only be tested on
+a real phone; that testing is in progress, so expect fixes. An installable build (APK) is not published yet.
