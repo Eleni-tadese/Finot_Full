@@ -55,7 +55,7 @@ The requests the app sends are also tested on the server side, in
 ```
 src/
   app/                 every file here is a screen (Expo Router)
-    (app)/             the tabs: Home, Events, Courses, Profile, Manage
+    (app)/             the tabs: Home, Events, Courses, Manage (role holders), Notifications, Profile
       manage/          the tools of the role holders
     me/                the student's own pages (account, edit profile, groups, questions, library)
     donate/            giving
