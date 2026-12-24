@@ -116,6 +116,14 @@ export const MANAGE_SECTIONS: ManageSection[] = [
     href: '/manage/courses-admin',
   },
   {
+    key: 'register',
+    label: 'mng_sec_register',
+    icon: 'person-add',
+    roles: [ROLES.superAdmin],
+    step: 'P5',
+    href: '/manage/register',
+  },
+  {
     key: 'qa-admin',
     label: 'adm_qa_title',
     icon: 'support-agent',

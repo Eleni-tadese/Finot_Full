@@ -34,6 +34,8 @@ export default function ManageLayout() {
       <Stack.Screen name="materials" options={{ title: t('materials') }} />
       <Stack.Screen name="overview" options={{ title: t('mng_sec_overview') }} />
       <Stack.Screen name="courses-admin" options={{ title: t('crs_title') }} />
+      <Stack.Screen name="register" options={{ title: t('mng_sec_register') }} />
+      <Stack.Screen name="slip-progress" options={{ title: t('slp_title') }} />
       <Stack.Screen name="qa-admin" options={{ title: t('adm_qa_title') }} />
       <Stack.Screen name="donations-admin" options={{ title: t('don_title') }} />
       <Stack.Screen name="messages" options={{ title: t('adm_messages_title') }} />

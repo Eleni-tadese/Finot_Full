@@ -1514,5 +1514,15 @@
   "email_status_SKIPPED": "ታልፏል (ዝግጅቱ ተጀምሯል)",
   "email_kind_NEW_EVENT": "አዲስ ዝግጅት",
   "email_kind_EVENT_TOMORROW": "ነገ ዝግጅት",
-  "adm_more": "ተጨማሪ አሳይ"
+  "adm_more": "ተጨማሪ አሳይ",
+  "days": "ቀናት",
+  "name": "ስም",
+  "next": "ቀጣይ",
+  "previous": "ቀዳሚ",
+  "search": "ፈልግ",
+  "slp_title": "የወረቀት ሂደት",
+  "slp_no_name": "ገብቷል፣ ስም አልተጻፈም",
+  "slp_expired": "ቀነ ገደቡ አልፏል፣ አልተጠናቀቀም",
+  "imp_share_slips": "ወረቀቶቹን አጋራ (የሚታተም ገጽ)",
+  "mng_sec_register": "ተማሪዎችን መዝግብ"
 }

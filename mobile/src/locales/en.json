@@ -1514,5 +1514,15 @@
   "email_status_SKIPPED": "Skipped (event already started)",
   "email_kind_NEW_EVENT": "New event",
   "email_kind_EVENT_TOMORROW": "Event tomorrow",
-  "adm_more": "Show more"
+  "adm_more": "Show more",
+  "days": "days",
+  "name": "Name",
+  "next": "Next",
+  "previous": "Previous",
+  "search": "Search",
+  "slp_title": "Slip progress",
+  "slp_no_name": "Signed in, name not written",
+  "slp_expired": "Deadline passed, not finished",
+  "imp_share_slips": "Share the slips (a page to print)",
+  "mng_sec_register": "Register students"
 }

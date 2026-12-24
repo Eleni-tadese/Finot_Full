@@ -1514,5 +1514,15 @@
   "email_status_SKIPPED": "Darbameera (sagantaan jalqabameera)",
   "email_kind_NEW_EVENT": "Sagantaa haaraa",
   "email_kind_EVENT_TOMORROW": "Sagantaa boruu",
-  "adm_more": "Dabalata agarsiisi"
+  "adm_more": "Dabalata agarsiisi",
+  "days": "guyyaa",
+  "name": "Maqaa",
+  "next": "Itti aanu",
+  "previous": "Duraa",
+  "search": "Barbaadi",
+  "slp_title": "Adeemsa waraqaa",
+  "slp_no_name": "Seeneera, maqaan hin barreeffamne",
+  "slp_expired": "Yeroon darbeera, hin xumuramne",
+  "imp_share_slips": "Waraqaawwan qoodi (fuula maxxanfamu)",
+  "mng_sec_register": "Barattoota galmeessi"
 }

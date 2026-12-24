@@ -841,3 +841,29 @@ export type EmailOutboxRow = {
   attempts: number;
   error: string;
 };
+
+// --- Super Admin: register students from a list (Phase 5g) ---
+// One row of the uploaded Excel list, as the server read it (errors = cannot be registered; warnings = look twice)
+export type ImportRow = {
+  row: number;
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  gender: string | null;
+  department: string;
+  phone: string;
+  dorm_block: number | null;
+  dorm_room: number | null;
+  section: number | null;
+  errors: string[];
+  warnings: string[];
+};
+// POST accounts/import/preview/ (the file): nothing is saved yet
+export type ImportPreview = { rows: ImportRow[]; total: number; valid: number; invalid: number; warnings: number; chunk_limit: number; grace_days: number };
+// POST accounts/import/commit/ or blank/ : the accounts made, each with its password (shown ONLY now)
+export type ImportResult = { batch_id: number; created: import('@/lib/slips').Credential[]; rejected: { row: number; errors: string[] }[] };
+export type ImportBatchRow = { id: number; created_at: string; created_by: string | null; grace_days: number; undone_at: string | null; created: number; signed_in: number; completed: number };
+// GET accounts/import/progress/ : where every slip stands
+export type SlipStep = 'never' | 'no_name' | 'on_slip' | 'needs_password' | 'done';
+export type SlipSummary = { total: number; never: number; no_name: number; on_slip: number; needs_password: number; done: number; expired: number };
+export type SlipRow = { id: number; name: string; email: string; step: SlipStep; expired: boolean; deadline: string; days_left: number; last_login: string | null; batch: number | null };
