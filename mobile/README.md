@@ -1,9 +1,25 @@
 # Finot mobile app
 
-The student companion app for [Finot](../README.md), the Gibi Gubae fellowship platform.
+The phone app for [Finot](../README.md), the Gibi Gubae fellowship platform.
 Built with **Expo (React Native) and TypeScript**, using Expo Router for navigation.
 
 It talks to the same API as the website (`https://finot-api.onrender.com`); there is no separate backend.
+One app and one sign-in for everybody: a student sees the student screens, and a person who holds a role
+also gets a **Manage** tab with the tools of that role.
+
+## What is in it
+
+| Who | Screens |
+|---|---|
+| Student | Home, events (list, detail, check-in, my badge), my attendance, my courses and materials, notifications, giving and donation profile, my family (with messages), service groups (browse, choose three), questions and answers (ask, public list, my private questions), library, profile, edit profile, account (name, email with a code, password) |
+| Course Coordinator | Class days (add, plan, edit, delete), class attendance (scan, room code, by hand), attendance report with charts and Excel, course materials |
+| Event Manager | Create, edit and delete events, event attendance, attendance Excel, charts |
+| Service Admin | The group's information and photo, members (accept, remove), group events, group materials |
+| QA Moderator / Counselor | Approve or reject questions and answers, unanswered questions, private questions, my answers |
+| Family Admin | Family rules with a preview before anything is saved, late students, undo, parent pool, naming fathers and mothers, families by hand |
+| Super Admin | Overview, users and roles, register students and slip progress, departments, academic year, service groups, courses, sub-admins, private Q&A, donations, messages (SMS and email), export to Excel |
+
+The server decides what each person may do. The app only shows or hides: hiding a button never protects anything.
 
 ## Run it
 
@@ -14,25 +30,56 @@ npx expo start
 ```
 
 Scan the QR code with the **Expo Go** app on your phone (the phone and the computer must be on the same
-Wi-Fi; if that does not work, run `npx expo start --tunnel`).
+Wi-Fi; if that does not work, run `npx expo start --tunnel`). After pulling new code, start with
+`npx expo start --clear` and reopen Expo Go.
+
+To use another server (for example a local one), copy `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL`.
+
+## Checks
+
+```bash
+npx tsc --noEmit                              # types
+python ../tools/check_mobile_texts.py         # every text name used in the code exists in en, am and om
+npx expo export --platform android            # the whole app bundles
+```
+
+The second check matters because a missing text is not a type error: the phone would show the text's
+name instead of words. (`tools/` is kept outside this repository; the check is a small script that reads
+`src/**/*.ts*` and `src/locales/*.json`.)
+
+The requests the app sends are also tested on the server side, in
+`backend/analytics/test_mobile_requests.py`.
+
+## How it is organised
+
+```
+src/
+  app/                 every file here is a screen (Expo Router)
+    (app)/             the tabs: Home, Events, Courses, Profile, Manage
+      manage/          the tools of the role holders
+    me/                the student's own pages (account, edit profile, groups, questions, library)
+    donate/            giving
+  components/          shared pieces (Screen, cards, pickers, charts)
+    ui/                the small building blocks (AppText, AppButton, Card, Chip, ChoiceSheet ...)
+  hooks/               useApi (one request), usePaginated (a list, 20 rows at a time)
+  lib/                 api client, session, types, roles, dates in Ethiopian time, upload, download
+  locales/             en.json, am.json, om.json
+```
+
+A few ideas the code follows:
+
+- **One screen, one job.** A screen loads with `useApi` or `usePaginated`, shows loading / error / data, and
+  sends changes with `apiRequest`.
+- **Preview first, save on confirm.** For dangerous actions (family distribution, a new academic year,
+  registering students) the server proposes, the person looks, and only Confirm saves.
+- **Big lists are filtered by the server.** The address carries the search and the filters; the app loads
+  20 rows and asks for more at the end of the list.
+- **Times are Ethiopian.** A date and a clock time are kept as text and sent without a time zone; the server's
+  zone is Ethiopia. The phone's own time zone is never used.
+- **Texts in three languages.** English, Amharic and Afaan Oromoo, the same words as the website wherever
+  the website has them.
 
 ## Status
 
-Work in progress, built step by step. See the commit history for each step.
-
-| Step | What |
-|---|---|
-| 1 | Project created and running on a phone |
-| 2 | First screen: View, Text, Pressable, StyleSheet, useState |
-| 3 | Navigation: tabs, protected routes, sign-in screen (fake session) |
-| 4 | API client (`apiRequest`), server data types, live server check |
-| 5 | Real sign-in with the server (JWT), loading and error states |
-| 6 | Stay signed in: secure token storage, restore at start, token refresh |
-| 7 | Home and Profile: reusable `Screen`, `useApi` hook, loading/error/refresh |
-| 8 | Events: paginated list, event detail, my attendance, Ethiopian time |
-| 8b | My attendance: totals, percentage and a record per event |
-| 9 | Notifications: list, mark as read (optimistic), unread count |
-| 9c | Design system: brand colours, Plus Jakarta Sans, cards, icons, dashboard Home |
-| 10 | Courses: my courses with attendance bar, class days, materials |
-| 11 | Giving with Chapa (students and visitors), donation history, welcome screen |
-| 12 | Languages: English, Amharic, Afaan Oromoo (texts shared with the website) |
+Every screen in the table above is written, type-checked and bundled. Testing on real phones is in
+progress, so expect fixes. An installable build (APK) is not published yet.
