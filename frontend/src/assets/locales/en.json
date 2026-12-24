@@ -2024,5 +2024,6 @@
   "today": "today",
   "slp_title": "Slip progress",
   "slp_no_name": "Signed in, name not written",
-  "slp_expired": "Deadline passed, not finished"
+  "slp_expired": "Deadline passed, not finished",
+  "evm_delete_q": "Delete this event?"
 }

@@ -226,7 +226,7 @@ export default function GroupEventsManager({ groupId, eventType }: GroupEventsMa
   };
 
   const handleDelete = async (eventId: number) => {
-    if (!(await confirm(t("delete_question_confirm")))) return;
+    if (!(await confirm(t("evm_delete_q", "Delete this event?")))) return;
     try {
       const { default: axiosInstance } = await import("../../../lib/axios");
       await axiosInstance.delete(`/api/service/events/${eventId}/`);
