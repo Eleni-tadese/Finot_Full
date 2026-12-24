@@ -100,6 +100,22 @@ export const MANAGE_SECTIONS: ManageSection[] = [
     href: '/manage/users',
   },
   {
+    key: 'departments',
+    label: 'dep_title',
+    icon: 'account-balance',
+    roles: [ROLES.superAdmin],
+    step: 'P5',
+    href: '/manage/departments',
+  },
+  {
+    key: 'academic-year',
+    label: 'ay_title',
+    icon: 'school',
+    roles: [ROLES.superAdmin],
+    step: 'P5',
+    href: '/manage/academic-year',
+  },
+  {
     key: 'email-status',
     label: 'mng_sec_email',
     icon: 'mail',

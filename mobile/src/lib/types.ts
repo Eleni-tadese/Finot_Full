@@ -718,3 +718,32 @@ export type PersonCard = StudentCard & {
   sms_opt_in?: boolean;
 };
 export type Specialization = 'ACADEMIC' | 'SOUL_TEACHER' | 'FAMILY' | 'PSYCHOTHERAPIST' | 'OTHER';
+
+// --- Super Admin: departments and the yearly rollover (Phase 5b) ---
+// GET /api/admin-console/departments/ : the full row (the student list /api/student/departments/ is shorter)
+export type AdminDepartment = Department & { is_active: boolean; leads_to_names: string[]; effective_years: number; student_count: number };
+// GET /api/admin-console/academic-year/ : what "Start new year" WOULD do (nothing is changed by reading it)
+export type RolloverPreview = {
+  by_year: { year: number; count: number; graduating: number }[];
+  promote: number;
+  graduate: number;
+  unknown_year: number;
+  unknown_department: number;
+  graduating_by_department: { department: string; count: number }[];
+  graduating_with_roles: { name: string; roles: string[] }[];
+  too_soon: boolean; // a new year was started recently: running again moves students up twice
+  last_run_at: string | null;
+  default_years: number;
+};
+export type RolloverRun = {
+  id: number;
+  label: string;
+  performed_at: string;
+  performed_by: string | null;
+  promoted: number;
+  graduated: number;
+  skipped: number;
+  undone_at: string | null;
+  can_undo: boolean;
+};
+export type AcademicYearData = { preview: RolloverPreview; history: RolloverRun[] };

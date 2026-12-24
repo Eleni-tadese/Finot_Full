@@ -32,6 +32,8 @@ export default function ManageLayout() {
       <Stack.Screen name="report" options={{ title: t('attendance_report') }} />
       <Stack.Screen name="materials" options={{ title: t('materials') }} />
       <Stack.Screen name="overview" options={{ title: t('mng_sec_overview') }} />
+      <Stack.Screen name="departments" options={{ title: t('dep_title') }} />
+      <Stack.Screen name="academic-year" options={{ title: t('ay_title') }} />
       <Stack.Screen name="users" options={{ title: t('adm_users_title') }} />
       <Stack.Screen name="user" options={{ title: t('adm_users_title') }} />
       <Stack.Screen name="email" options={{ title: t('mng_sec_email') }} />
