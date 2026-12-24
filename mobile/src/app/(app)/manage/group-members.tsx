@@ -11,8 +11,9 @@ import { Chip } from '@/components/ui/chip';
 import { ChoiceSheet, type Choice } from '@/components/ui/choice-sheet';
 import { brand, font } from '@/constants/brand';
 import { apiRequest, friendlyError } from '@/lib/api';
+import { hasRole, ROLES } from '@/lib/roles';
 import { useSession } from '@/lib/session';
-import type { GroupApplicant, GroupMember, GroupPersonFacts } from '@/lib/types';
+import type { AdminUser, GroupApplicant, GroupMember, GroupPersonFacts, Paginated } from '@/lib/types';
 import { useTranslation } from 'react-i18next';
 
 type FilterKey = 'gender' | 'student_status' | 'batch_year' | 'department' | 'dorm_block' | 'section';
@@ -23,9 +24,35 @@ type FilterField = { key: FilterKey; label: string; options: Choice<string>[] };
 export default function GroupMembers() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { accessToken } = useSession();
+  const { accessToken, user } = useSession();
   const { id } = useLocalSearchParams<{ id: string }>();
   const base = `/api/service/groups/${id}`;
+  // Phase 5c: only the Super Admin adds a student who did not choose the group (found by name or email)
+  const superAdmin = hasRole(user, ROLES.superAdmin);
+  const [find, setFind] = useState('');
+  const [found, setFound] = useState<AdminUser[]>([]);
+
+  useEffect(() => {
+    const term = find.trim();
+    if (!superAdmin || term.length < 2) {
+      setFound([]);
+      return;
+    }
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      apiRequest<Paginated<AdminUser>>(`/api/admin-console/users/?search=${encodeURIComponent(term)}`, { token: accessToken })
+        .then((page) => {
+          if (!cancelled) setFound(page.results.slice(0, 8));
+        })
+        .catch(() => {
+          if (!cancelled) setFound([]);
+        });
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [find, superAdmin, accessToken]);
 
   const [applicants, setApplicants] = useState<GroupApplicant[] | null>(null);
   const [members, setMembers] = useState<GroupMember[]>([]);
@@ -106,6 +133,42 @@ export default function GroupMembers() {
 
   return (
     <Screen title={t('grp_tab_members')} onRefresh={load}>
+      {superAdmin ? (
+        <Card style={styles.card}>
+          <AppText variant="bodyStrong">{t('mem_add_direct')}</AppText>
+          <AppText variant="caption" color={brand.muted}>
+            {t('mem_add_direct_hint')}
+          </AppText>
+          <TextInput
+            value={find}
+            onChangeText={setFind}
+            placeholder={t('adm_search_users')}
+            placeholderTextColor={brand.muted}
+            autoCapitalize="none"
+            autoCorrect={false}
+            style={styles.input}
+          />
+          {found.map((p) => (
+            <View key={p.id} style={styles.actions}>
+              <View style={styles.grow}>
+                <AppText variant="bodyStrong">{p.full_name || p.email}</AppText>
+                <AppText variant="caption" color={brand.muted}>
+                  {p.email}
+                </AppText>
+              </View>
+              <AppButton
+                small
+                text={t('mem_accept')}
+                disabled={busy !== null}
+                onPress={async () => {
+                  await act('add-member', p.id, 'mem_accepted');
+                  setFind('');
+                }}
+              />
+            </View>
+          ))}
+        </Card>
+      ) : null}
       {applicants.length + members.length > 0 ? (
         <>
           <TextInput
@@ -239,6 +302,7 @@ const styles = StyleSheet.create({
   card: { gap: 6 },
   section: { marginTop: 8 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  grow: { flex: 1 },
   strong: { fontWeight: '700' },
   input: {
     fontFamily: font.regular,

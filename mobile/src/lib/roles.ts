@@ -100,6 +100,14 @@ export const MANAGE_SECTIONS: ManageSection[] = [
     href: '/manage/users',
   },
   {
+    key: 'groups-admin',
+    label: 'grp_admin_title',
+    icon: 'diversity-3',
+    roles: [ROLES.superAdmin],
+    step: 'P5',
+    href: '/manage/groups-admin',
+  },
+  {
     key: 'departments',
     label: 'dep_title',
     icon: 'account-balance',

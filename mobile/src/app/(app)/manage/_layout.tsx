@@ -18,6 +18,7 @@ export default function ManageLayout() {
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="events" options={{ title: t('mng_sec_event_attendance') }} />
       <Stack.Screen name="room" options={{ title: t('mng_room_title') }} />
+      <Stack.Screen name="groups-admin" options={{ title: t('grp_admin_title') }} />
       <Stack.Screen name="group" options={{ title: t('mng_sec_group') }} />
       <Stack.Screen name="group-info" options={{ title: t('grp_tab_info') }} />
       <Stack.Screen name="group-preview" options={{ title: t('grp_preview') }} />

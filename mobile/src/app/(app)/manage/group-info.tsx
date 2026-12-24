@@ -2,17 +2,19 @@ import type { File } from 'expo-file-system';
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { LoadingView } from '@/components/status-views';
 import { AppButton } from '@/components/ui/app-button';
 import { AppText } from '@/components/ui/app-text';
 import { Card } from '@/components/ui/card';
+import { ChoiceSheet } from '@/components/ui/choice-sheet';
 import { brand, font } from '@/constants/brand';
 import { apiRequest, friendlyError } from '@/lib/api';
+import { take } from '@/lib/handoff';
 import { useSession } from '@/lib/session';
-import type { ManagedGroup } from '@/lib/types';
+import type { AdminGroup, ManagedGroup } from '@/lib/types';
 import { pickFile, uploadFile } from '@/lib/upload';
 import { useTranslation } from 'react-i18next';
 
@@ -24,23 +26,43 @@ const EMPTY: Values = { summary: '', description: '', activities: '', requiremen
 
 // Phase 3 (Service Admin): what students read when they choose a group. The name is not changed here
 // (only the Super Admin renames a group). ?raw=1 asks the server for the text as it was written, not a translation.
+//
+// Phase 5c (Super Admin) uses the SAME form with ?admin=1: the name can be changed and the group's admin is chosen
+// from its members; without an id it creates a new group (a new group has no members yet, so no admin).
 export default function GroupInfo() {
   const { t } = useTranslation();
   const router = useRouter();
   const { accessToken } = useSession();
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const path = `/api/service/groups/${id}/`;
+  const { id, admin } = useLocalSearchParams<{ id?: string; admin?: string }>();
+  const asAdmin = admin === '1';
+  const isNew = !id;
+  // the Super Admin saves through the admin console (it also takes the name and the admin)
+  const path = asAdmin ? (isNew ? '/api/admin-console/service-groups/' : `/api/admin-console/service-groups/${id}/`) : `/api/service/groups/${id}/`;
+
+  const [name, setName] = useState('');
+  const [adminId, setAdminId] = useState<number | null>(() => take<AdminGroup>('group', id)?.admin?.id ?? null);
+  const [adminName, setAdminName] = useState(() => take<AdminGroup>('group', id)?.admin?.full_name ?? '');
+  const [members, setMembers] = useState<{ id: number; name: string; email?: string }[] | null>(null);
+  const [sheet, setSheet] = useState(false);
 
   const [values, setValues] = useState<Values>(EMPTY);
   const [oldPhoto, setOldPhoto] = useState<string | null>(null);
   const [photo, setPhoto] = useState<File | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!isNew);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
-    apiRequest<ManagedGroup>(`${path}?raw=1`, { token: accessToken })
+    if (isNew) return;
+    // only members of a group can run it: they are the choices for its admin
+    if (asAdmin) {
+      apiRequest<{ id: number; name: string; email?: string }[]>(`/api/service/groups/${id}/members/`, { token: accessToken })
+        .then(setMembers)
+        .catch(() => setMembers([]));
+    }
+    apiRequest<ManagedGroup>(`/api/service/groups/${id}/?raw=1`, { token: accessToken })
       .then((g) => {
+        setName(g.name);
         setValues({
           summary: g.summary ?? '',
           description: g.description ?? '',
@@ -54,7 +76,7 @@ export default function GroupInfo() {
       })
       .catch((e) => setNote({ ok: false, text: friendlyError(e, t('adm_load_failed')) }))
       .finally(() => setLoading(false));
-  }, [path, accessToken, t]);
+  }, [id, isNew, asAdmin, accessToken, t]);
 
   const set = (key: keyof Values) => (text: string) => setValues((v) => ({ ...v, [key]: text }));
 
@@ -74,13 +96,19 @@ export default function GroupInfo() {
 
   async function save() {
     const video = values.video_url.trim();
+    if (asAdmin && !name.trim()) return setNote({ ok: false, text: t('grp_name_required') });
     if (video && !/^https?:\/\//i.test(video)) return setNote({ ok: false, text: t('grp_video_invalid') });
     setBusy(true);
     setNote(null);
-    const fields = { ...values, video_url: video };
+    const fields: Record<string, string> = { ...values, video_url: video };
+    if (asAdmin) {
+      fields.name = name.trim();
+      if (!isNew) fields.admin_id = adminId ? String(adminId) : ''; // "" = no admin
+    }
+    const method = isNew ? 'POST' : 'PATCH';
     try {
-      if (photo) await uploadFile(photo, path, 'PATCH', fields, accessToken, undefined, 'photo');
-      else await apiRequest(path, { method: 'PATCH', body: fields, token: accessToken });
+      if (photo) await uploadFile(photo, path, method, fields, accessToken, undefined, 'photo');
+      else await apiRequest(path, { method, body: fields, token: accessToken });
       router.back();
     } catch (e) {
       setNote({ ok: false, text: friendlyError(e, t('adm_save_failed')) || t('adm_save_failed') });
@@ -112,11 +140,48 @@ export default function GroupInfo() {
   );
 
   return (
-    <Screen title={t('grp_info_title')} subtitle={t('grp_info_desc')}>
+    <Screen title={asAdmin ? (isNew ? t('grp_new') : t('grp_edit_title', { name })) : t('grp_info_title')} subtitle={asAdmin ? undefined : t('grp_info_desc')}>
       <Card style={styles.card}>
         {preview ? <Image source={{ uri: preview }} style={styles.photo} contentFit="cover" /> : null}
         <AppButton kind="outline" text={photo ? photo.name : preview ? t('grp_change_photo') : t('grp_add_photo')} disabled={busy} onPress={choosePhoto} />
       </Card>
+
+      {asAdmin ? (
+        <Card style={styles.card}>
+          <View style={styles.field}>
+            <AppText variant="label" color={brand.muted}>
+              {t('grp_name')} *
+            </AppText>
+            <TextInput value={name} onChangeText={setName} maxLength={100} style={styles.input} />
+          </View>
+          <View style={styles.field}>
+            <AppText variant="label" color={brand.muted}>
+              {t('grp_admin_label')}
+            </AppText>
+            {isNew ? (
+              <AppText variant="caption" color={brand.muted}>
+                {t('grp_admin_new_hint')}
+              </AppText>
+            ) : (
+              <>
+                <AppText variant="caption" color={brand.muted}>
+                  {t('grp_admin_pick_hint')}
+                </AppText>
+                <Pressable onPress={() => setSheet(true)} style={styles.input}>
+                  <AppText variant="bodyStrong" color={adminId ? brand.text : brand.muted}>
+                    {adminId ? adminName : t('adm_no_admin')}
+                  </AppText>
+                </Pressable>
+                {members !== null && members.length === 0 ? (
+                  <AppText variant="caption" color={brand.warning}>
+                    {t('grp_admin_no_members')}
+                  </AppText>
+                ) : null}
+              </>
+            )}
+          </View>
+        </Card>
+      ) : null}
 
       <Card style={styles.card}>
         {field('summary', t('grp_summary'), t('grp_summary_ph'), { max: 200 })}
@@ -136,8 +201,21 @@ export default function GroupInfo() {
         </Card>
       ) : null}
 
-      <AppButton text={busy ? t('adm_working') : t('save')} disabled={busy} onPress={save} />
-      <AppButton kind="outline" text={t('grp_preview')} disabled={busy} onPress={() => router.push(`/manage/group-preview?id=${id}` as never)} />
+      <AppButton text={busy ? t('adm_working') : isNew ? t('grp_create') : t('save')} disabled={busy} onPress={save} />
+      {isNew ? null : <AppButton kind="outline" text={t('grp_preview')} disabled={busy} onPress={() => router.push(`/manage/group-preview?id=${id}` as never)} />}
+
+      <ChoiceSheet
+        visible={sheet}
+        title={t('grp_admin_label')}
+        choices={[{ value: 0, label: t('adm_no_admin') }, ...(members ?? []).map((m) => ({ value: m.id, label: m.name, hint: m.email }))]}
+        selected={adminId ?? 0}
+        onPick={(value) => {
+          setAdminId(value || null);
+          setAdminName(members?.find((m) => m.id === value)?.name ?? '');
+          setSheet(false);
+        }}
+        onClose={() => setSheet(false)}
+      />
     </Screen>
   );
 }

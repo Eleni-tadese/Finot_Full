@@ -747,3 +747,20 @@ export type RolloverRun = {
   can_undo: boolean;
 };
 export type AcademicYearData = { preview: RolloverPreview; history: RolloverRun[] };
+
+// --- Super Admin: service groups (Phase 5c): GET /api/admin-console/service-groups/ ---
+export type AdminGroup = {
+  id: number;
+  name: string;
+  summary: string;
+  description: string;
+  activities: string;
+  requirements: string;
+  commitment: string;
+  contact_info: string;
+  photo: string | null;
+  video_url: string;
+  admin: { id: number; full_name: string; email: string } | null;
+  member_count: number | null;
+  updated_at: string;
+};
