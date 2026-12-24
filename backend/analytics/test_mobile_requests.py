@@ -62,7 +62,8 @@ class TestEventForm:
         event.refresh_from_db()
         assert event.title == "New title" and event.place_name == "Hall"
 
-    def test_web_form_with_a_picture_and_lists_as_json_text(self):
+    def test_web_form_with_a_picture_and_lists_as_json_text(self, settings, tmp_path):
+        settings.MEDIA_ROOT = str(tmp_path)  # the uploaded test picture goes to a throw-away folder, not into the project
         me = client_for(make_user("ev2@x.test", Role.EVENT_MANAGER))
         fields = {
             "title": "With a picture",
