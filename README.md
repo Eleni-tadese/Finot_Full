@@ -118,7 +118,7 @@ Everything else (people, roles, groups, courses, families) is created from the w
 ## Tests and checks
 
 ```bash
-cd backend  && uv run pytest              # 641 tests
+cd backend  && uv run pytest              # 650 tests
 cd frontend && npx tsc -b && npm run build
 ```
 
