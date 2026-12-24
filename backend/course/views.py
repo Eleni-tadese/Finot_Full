@@ -30,7 +30,8 @@ class CourseViewSet(viewsets.ModelViewSet):
     CRUD for curriculums.
     Only SuperAdmin can modify. Read-only for authenticated users.
     """
-    queryset = Course.objects.all()
+    # a fixed order: a list that is read page by page must never repeat or skip a row
+    queryset = Course.objects.order_by('batch_year', 'title', 'id')
     serializer_class = CourseSerializer
 
     def get_permissions(self):
@@ -47,6 +48,8 @@ class SemesterCourseViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         qs = SemesterCourse.objects.select_related('course').prefetch_related('coordinators', 'coordinators__roles')
+        # newest year and semester first, always in the same order (pages must not repeat or skip a course)
+        qs = qs.order_by('-academic_year', '-semester', 'id')
         user = self.request.user
         if not user.is_authenticated:
             return qs.none()
