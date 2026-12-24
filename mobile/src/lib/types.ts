@@ -780,3 +780,12 @@ export type SemesterCourseRow = {
   enrollment_count?: number;
   status?: 'PLANNED' | 'OPEN' | 'COMPLETED';
 };
+
+// --- Super Admin: sub-admins (Phase 5e): GET /api/admin-console/sub-admins/ (one row per admin role) ---
+export type SubAdminRole = {
+  name: string;
+  label: string;
+  description: string;
+  min_year?: number | null;
+  members: { id: number; full_name: string; email: string; is_active: boolean }[];
+};

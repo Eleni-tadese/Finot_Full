@@ -1405,5 +1405,9 @@
   "crs_tab_curriculums": "ሥርዓተ ትምህርቶች",
   "crs_tab_offerings": "የሴሚስተር ኮርሶች",
   "crs_title": "ኮርሶች",
-  "crs_title_required": "እባክዎ ርዕስ ያስገቡ።"
+  "crs_title_required": "እባክዎ ርዕስ ያስገቡ።",
+  "sub_stat_groups": "አስተዳዳሪ የሌላቸው የአገልግሎት ክፍሎች",
+  "sub_stat_people": "የአስተዳዳሪ ሚና ያላቸው ሰዎች",
+  "sub_stat_roles": "በሥራ ላይ ያሉ ሚናዎች",
+  "sub_via_group": "በክፍል በኩል ይሰጣል"
 }

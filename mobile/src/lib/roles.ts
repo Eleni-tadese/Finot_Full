@@ -116,6 +116,22 @@ export const MANAGE_SECTIONS: ManageSection[] = [
     href: '/manage/courses-admin',
   },
   {
+    key: 'sub-admins',
+    label: 'adm_sub_title',
+    icon: 'admin-panel-settings',
+    roles: [ROLES.superAdmin],
+    step: 'P5',
+    href: '/manage/sub-admins',
+  },
+  {
+    key: 'exports',
+    label: 'adm_exports_title',
+    icon: 'file-download',
+    roles: [ROLES.superAdmin],
+    step: 'P5',
+    href: '/manage/exports',
+  },
+  {
     key: 'departments',
     label: 'dep_title',
     icon: 'account-balance',

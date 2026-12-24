@@ -1405,5 +1405,9 @@
   "crs_tab_curriculums": "Seera barnootaa",
   "crs_tab_offerings": "Koorsiiwwan yeroo barnootaa",
   "crs_title": "Koorsiiwwan",
-  "crs_title_required": "Maaloo mata duree galchi."
+  "crs_title_required": "Maaloo mata duree galchi.",
+  "sub_stat_groups": "Gareewwan tajaajilaa bulchaa hin qabne",
+  "sub_stat_people": "Namoota gahee bulchiinsaa qaban",
+  "sub_stat_roles": "Gahee hojiirra jiran",
+  "sub_via_group": "Gareen karaa kennama"
 }

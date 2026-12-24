@@ -1405,5 +1405,9 @@
   "crs_tab_curriculums": "Curriculums",
   "crs_tab_offerings": "Semester courses",
   "crs_title": "Courses",
-  "crs_title_required": "Please enter a title."
+  "crs_title_required": "Please enter a title.",
+  "sub_stat_groups": "Service groups without an admin",
+  "sub_stat_people": "People with an admin role",
+  "sub_stat_roles": "Roles in use",
+  "sub_via_group": "Made through a group"
 }
