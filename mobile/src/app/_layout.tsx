@@ -18,6 +18,7 @@ import { brand } from '@/constants/brand';
 import i18n, { LANGUAGES } from '@/i18n';
 import { SessionProvider, useSession } from '@/lib/session';
 import { loadLanguage } from '@/lib/storage';
+import '@/lib/alert-web'; // gives the browser a working "Are you sure?" window (does nothing on a phone)
 
 // Keep the splash screen (the logo shown while the app starts) until the fonts are loaded
 // and we know if somebody is signed in.

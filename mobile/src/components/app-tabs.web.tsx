@@ -1,124 +1,99 @@
-import {
-  Tabs,
-  TabList,
-  TabTrigger,
-  TabSlot,
-  TabTriggerSlotProps,
-  TabListProps,
-} from 'expo-router/ui';
-import { SymbolView } from 'expo-symbols';
-import { Pressable, useColorScheme, View, StyleSheet } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { ExternalLink } from './external-link';
-import { ThemedText } from './themed-text';
-import { ThemedView } from './themed-view';
+import { AppText } from '@/components/ui/app-text';
+import { brand } from '@/constants/brand';
+import { isStaff } from '@/lib/roles';
+import { useSession } from '@/lib/session';
+import { useTranslation } from 'react-i18next';
 
-import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
+// The BROWSER version of app-tabs.tsx (Expo picks the ".web" file when the app runs as a web page).
+// The phone's bottom bar is drawn by Android or iOS itself and does not exist in a browser, so here the bar is
+// built from plain boxes: at the bottom on a narrow window (a phone's browser), down the left side on a wide one.
+// The tabs, their names and the "Manage only for role holders" rule are the same as on the phone.
+type Item = { name: string; href: string; label: string; icon: keyof typeof MaterialIcons.glyphMap; staffOnly?: boolean };
+
+const ITEMS: Item[] = [
+  { name: 'index', href: '/', label: 'm_home', icon: 'home' },
+  { name: 'events', href: '/events', label: 'tab_events', icon: 'calendar-month' },
+  { name: 'courses', href: '/courses', label: 'adm_nav_courses', icon: 'school' },
+  { name: 'manage', href: '/manage', label: 'mng_tab', icon: 'admin-panel-settings', staffOnly: true },
+  { name: 'notifications', href: '/notifications', label: 'm_alerts', icon: 'notifications' },
+  { name: 'profile', href: '/profile', label: 'profile', icon: 'person' },
+];
+
+const WIDE = 700; // from this width the bar moves to the left side
 
 export default function AppTabs() {
+  const { t } = useTranslation();
+  const { user } = useSession();
+  const { width } = useWindowDimensions();
+  const wide = width >= WIDE;
+  // a tab that is not drawn is not in the bar, so students never see Manage
+  const items = ITEMS.filter((item) => !item.staffOnly || isStaff(user));
+
+  const bar = (
+    <TabList style={wide ? styles.rail : styles.bottom}>
+      {items.map((item) => (
+        <TabTrigger key={item.name} name={item.name} href={item.href as never} asChild>
+          <TabButton icon={item.icon} label={t(item.label)} />
+        </TabTrigger>
+      ))}
+    </TabList>
+  );
+
   return (
-    <Tabs>
-      <TabSlot style={{ height: '100%' }} />
-      <TabList asChild>
-        <CustomTabList>
-          <TabTrigger name="home" href="/" asChild>
-            <TabButton>Home</TabButton>
-          </TabTrigger>
-          <TabTrigger name="events" href="/(app)/events" asChild>
-            <TabButton>Events</TabButton>
-          </TabTrigger>
-          <TabTrigger name="courses" href="/(app)/courses" asChild>
-            <TabButton>Courses</TabButton>
-          </TabTrigger>
-          <TabTrigger name="notifications" href="/(app)/notifications" asChild>
-            <TabButton>Alerts</TabButton>
-          </TabTrigger>
-          <TabTrigger name="profile" href="/(app)/profile" asChild>
-            <TabButton>Profile</TabButton>
-          </TabTrigger>
-        </CustomTabList>
-      </TabList>
+    <Tabs style={[styles.root, wide && styles.rootWide]}>
+      {wide ? bar : null}
+      <View style={styles.content}>
+        <TabSlot style={styles.slot} />
+      </View>
+      {wide ? null : bar}
     </Tabs>
   );
 }
 
-export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
+// One button of the bar: an icon over a short label; the open one sits on a soft amber pill.
+function TabButton({ icon, label, isFocused, ...props }: TabTriggerSlotProps & { icon: keyof typeof MaterialIcons.glyphMap; label: string }) {
   return (
-    <Pressable {...(props as object)} style={({ pressed }) => pressed && styles.pressed}>
-      <ThemedView
-        type={isFocused ? 'backgroundSelected' : 'backgroundElement'}
-        style={styles.tabButtonView}>
-        <ThemedText type="small" themeColor={isFocused ? 'text' : 'textSecondary'}>
-          {children}
-        </ThemedText>
-      </ThemedView>
+    <Pressable {...(props as object)} accessibilityLabel={label} style={styles.button}>
+      <View style={[styles.pill, isFocused && styles.pillActive]}>
+        <MaterialIcons name={icon} size={24} color={brand.primary} />
+      </View>
+      <AppText variant="caption" color={isFocused ? brand.primary : brand.muted} style={isFocused ? styles.labelActive : undefined} numberOfLines={1}>
+        {label}
+      </AppText>
     </Pressable>
   );
 }
 
-export function CustomTabList(props: TabListProps) {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
-  return (
-    <View {...props} style={styles.tabListContainer}>
-      <ThemedView type="backgroundElement" style={styles.innerContainer}>
-        <ThemedText type="smallBold" style={styles.brandText}>
-          Expo Starter
-        </ThemedText>
-
-        {props.children}
-
-        <ExternalLink href="https://docs.expo.dev" asChild>
-          <Pressable style={styles.externalPressable}>
-            <ThemedText type="link">Docs</ThemedText>
-            <SymbolView
-              tintColor={colors.text}
-              name={{ ios: 'arrow.up.right.square', web: 'link' }}
-              size={12}
-            />
-          </Pressable>
-        </ExternalLink>
-      </ThemedView>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  tabListContainer: {
-    position: 'absolute',
-    width: '100%',
-    padding: Spacing.three,
-    justifyContent: 'center',
-    alignItems: 'center',
+  root: { flex: 1, backgroundColor: brand.background },
+  rootWide: { flexDirection: 'row' },
+  content: { flex: 1 },
+  slot: { flex: 1 },
+  bottom: {
     flexDirection: 'row',
-  },
-  innerContainer: {
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.five,
-    borderRadius: Spacing.five,
-    flexDirection: 'row',
+    justifyContent: 'space-around',
     alignItems: 'center',
-    flexGrow: 1,
-    gap: Spacing.two,
-    maxWidth: MaxContentWidth,
+    paddingVertical: 6,
+    backgroundColor: brand.card,
+    borderTopWidth: 1,
+    borderTopColor: brand.border,
   },
-  brandText: {
-    marginRight: 'auto',
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  tabButtonView: {
-    paddingVertical: Spacing.one,
-    paddingHorizontal: Spacing.three,
-    borderRadius: Spacing.three,
-  },
-  externalPressable: {
-    flexDirection: 'row',
-    justifyContent: 'center',
+  rail: {
+    width: 96,
+    flexDirection: 'column',
     alignItems: 'center',
-    gap: Spacing.one,
-    marginLeft: Spacing.three,
+    gap: 14,
+    paddingVertical: 20,
+    backgroundColor: brand.card,
+    borderRightWidth: 1,
+    borderRightColor: brand.border,
   },
+  button: { alignItems: 'center', gap: 2, minWidth: 56 },
+  pill: { width: 52, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  pillActive: { backgroundColor: brand.accentSoft },
+  labelActive: { fontWeight: '700' },
 });

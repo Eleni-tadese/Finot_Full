@@ -62,7 +62,8 @@ export default function CourseDetailScreen() {
   // The materials need the curriculum id, which we only know after the course has loaded.
   const curriculumId = course.data?.course;
   const materials = useApi<Paginated<Material>>(
-    curriculumId ? `/api/resources/materials/?course=${curriculumId}` : '/api/resources/materials/?course=none',
+    // a null address loads nothing: until the course has arrived there is nothing to ask for
+    curriculumId ? `/api/resources/materials/?course=${curriculumId}` : null,
   );
 
   const summary = summaries.data?.find((item) => item.semester_course === id);
