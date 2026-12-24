@@ -49,17 +49,21 @@ export default function HomeScreen() {
   const router = useRouter();
   const unread = useApi<UnreadCount>('/api/notifications/unread-count/');
   const events = useApi<Paginated<ServiceEvent>>('/api/service/events/');
+  // only to know whether this student must still choose the year (a slip student, once)
+  const profile = useApi<{ can_choose_year?: boolean }>('/api/student/profiles/me/');
 
   // Tabs stay alive in the background, so useEffect would not run again when you come back to Home.
   // useFocusEffect runs EVERY time this screen becomes the visible one.
   // useCallback gives the effect the SAME function each time; without it the screen would reload in a loop.
   const { reload: reloadUnread } = unread;
   const { reload: reloadEvents } = events;
+  const { reload: reloadProfile } = profile;
   useFocusEffect(
     useCallback(() => {
       reloadUnread();
       reloadEvents();
-    }, [reloadUnread, reloadEvents]),
+      reloadProfile(); // coming back from "choose your year": the card must go away
+    }, [reloadUnread, reloadEvents, reloadProfile]),
   );
 
   // The soonest event that has not finished yet. The server sends newest first, so we sort by start time.
@@ -101,6 +105,18 @@ export default function HomeScreen() {
           </AppText>
         </View>
       </View>
+
+      {/* A slip student who has not chosen the year yet: the first thing to do */}
+      {profile.data?.can_choose_year ? (
+        <Card style={styles.yearCard} onPress={() => router.push('/me/year-choice' as never)}>
+          <AppText variant="bodyStrong" color={brand.warning}>
+            {t('prof_pick_year')}
+          </AppText>
+          <AppText variant="caption" color={brand.muted}>
+            {t('yc_intro')}
+          </AppText>
+        </Card>
+      ) : null}
 
       {/* Next event */}
       <AppText variant="heading" style={styles.section}>
@@ -154,6 +170,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  yearCard: { gap: 4, borderColor: brand.warning, borderWidth: 1.5 },
   hero: {
     flexDirection: 'row',
     alignItems: 'center',

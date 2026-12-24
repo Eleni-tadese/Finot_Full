@@ -1524,5 +1524,13 @@
   "slp_no_name": "Seeneera, maqaan hin barreeffamne",
   "slp_expired": "Yeroon darbeera, hin xumuramne",
   "imp_share_slips": "Waraqaawwan qoodi (fuula maxxanfamu)",
-  "mng_sec_register": "Barattoota galmeessi"
+  "mng_sec_register": "Barattoota galmeessi",
+  "yc_title": "Baga Finot'tti nagaan dhuftan",
+  "yc_intro": "Dura waggaa barnootaa fi damee keessan filadhaa. Altokko qofa filachuu dandeessu; erga filattanii booda Super Admin qofatu jijjiiruu danda'a.",
+  "yc_need_year": "Waggaa barnootaa keessan filadhaa.",
+  "yc_need_department": "Damee keessan tarreeffama keessaa filadhaa.",
+  "yc_department": "Damee",
+  "yc_pick_department": "Damee keessan filadhaa",
+  "yc_year1_hint": "Waggaa 1ffaa keessatti sadarkaa akka Pre-Engineering ykn Pre-Science filadhaa. Dameen xumuraa booda dhufa.",
+  "yc_continue": "Itti fufi"
 }
