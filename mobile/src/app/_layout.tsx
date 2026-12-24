@@ -64,7 +64,8 @@ function RootNavigator() {
       .finally(() => setLanguageReady(true));
   }, []);
 
-  const [fontsLoaded] = useFonts({
+  // fontError: if a font file cannot be loaded, the app still opens (with the system font) instead of staying blank
+  const [fontsLoaded, fontError] = useFonts({
     PlusJakartaSans_400Regular,
     PlusJakartaSans_500Medium,
     PlusJakartaSans_600SemiBold,
@@ -72,7 +73,7 @@ function RootNavigator() {
     PlusJakartaSans_800ExtraBold,
   });
 
-  const ready = fontsLoaded && !isLoading && languageReady;
+  const ready = (fontsLoaded || fontError !== null) && !isLoading && languageReady;
 
   // Once the fonts and the saved session are ready, show the right screen by hiding the splash.
   useEffect(() => {

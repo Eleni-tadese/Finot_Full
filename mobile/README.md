@@ -84,8 +84,11 @@ A few ideas the code follows:
 **As a web page** (the same app in a browser):
 
 ```bash
-npx expo export -p web        # writes the folder dist/
+npm run build:web             # expo export -p web, then scripts/fix-web-assets.js; writes the folder dist/
 ```
+
+The second step renames `dist/assets/node_modules` to `dist/assets/modules`: Cloudflare Pages never uploads a
+folder called `node_modules`, and without its fonts the app would stay blank.
 
 `dist/` is a one-page app (`web.output` is `single` in `app.json`), so the host must answer every address with
 `index.html`; `public/_redirects` does that on Cloudflare Pages and Netlify. The API server must list the page's
