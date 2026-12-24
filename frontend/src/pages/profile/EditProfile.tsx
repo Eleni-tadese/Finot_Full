@@ -48,6 +48,9 @@ const EditProfile = () => {
     dorm_block: parsedDormBlock, dorm_room: parsedDormRoom,
     confession_father: user?.profile?.confession_father || "",
   });
+  // What each box held when the page opened. A box that HAD a value and is now empty must be sent as empty,
+  // or the old value could never be removed. A box that was empty from the start is not sent at all.
+  const [opened] = useState(formData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [departments, setDepartments] = useState<{ id: number; name: string; years: number; is_stage: boolean; leads_to: number[] }[]>([]);
   useEffect(() => {
@@ -83,18 +86,19 @@ const EditProfile = () => {
       if (formData.profile_image instanceof File) fd.append('profile_image', formData.profile_image);
       if (formData.batch) fd.append('batch_year', formData.batch);
       if (formData.department) fd.append('department', formData.department);
-      if (formData.telegram) fd.append('telegram_username', formData.telegram);
-      if (formData.personal_phone) fd.append('personal_phone', formData.personal_phone);
+      // [box on this page, field name on the server]
+      const boxes: [keyof EditProfileFormData, string][] = [
+        ["telegram", "telegram_username"], ["personal_phone", "personal_phone"],
+        ["emergency_name", "emergency_name"], ["emergency_phone", "emergency_phone"], ["emergency_relation", "emergency_relation"],
+        ["home_address", "home_address"], ["previous_church", "previous_church"], ["activity_serving", "activity_serving"],
+        ["dorm_block", "dorm_block"], ["dorm_room", "dorm_room"], ["confession_father", "confession_father"],
+      ];
+      boxes.forEach(([box, field]) => {
+        const now = String(formData[box] ?? "").trim();
+        const before = String(opened[box] ?? "").trim();
+        if (now || before) fd.append(field, now); // "" clears a value that was there before
+      });
       fd.append('sms_opt_in', String(formData.sms_opt_in));
-      if (formData.emergency_name) fd.append('emergency_name', formData.emergency_name);
-      if (formData.emergency_phone) fd.append('emergency_phone', formData.emergency_phone);
-      if (formData.emergency_relation) fd.append('emergency_relation', formData.emergency_relation);
-      if (formData.home_address) fd.append('home_address', formData.home_address);
-      if (formData.previous_church) fd.append('previous_church', formData.previous_church);
-      if (formData.activity_serving) fd.append('activity_serving', formData.activity_serving);
-      if (formData.dorm_block) fd.append('dorm_block', formData.dorm_block);
-      if (formData.dorm_room) fd.append('dorm_room', formData.dorm_room);
-      if (formData.confession_father) fd.append('confession_father', formData.confession_father);
       await api.updateProfile(fd);
       const refreshedUser = await api.getUser();
       setUser(refreshedUser);
