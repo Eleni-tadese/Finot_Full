@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { AttendanceInsights } from '@/components/attendance-insights';
 import { Screen } from '@/components/screen';
 import { ErrorView, LoadingView } from '@/components/status-views';
 import { AppText } from '@/components/ui/app-text';
@@ -92,6 +93,9 @@ export default function ManageOverview() {
         <Row label={t('mng_em_waiting')} value={data.email.waiting} />
         <Row label={t('mng_em_failed')} value={data.email.failed} warn={data.email.failed > 0} />
       </Card>
+
+      {/* the same attendance insights as the website's overview: every event */}
+      <AttendanceInsights path="/api/attendance/insights/events/?scope=all" course={false} />
     </Screen>
   );
 }
