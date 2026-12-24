@@ -30,11 +30,11 @@ const SlipProgressPanel = ({ batchId }: { batchId?: number | null }) => {
   const stepLabel = (s: SlipStep | "expired") =>
     ({
       never: t("slip_never", "Has not signed in"),
-      no_name: t("slip_no_name", "Signed in, name not written"),
+      no_name: t("slp_no_name", "Signed in, name not written"),
       on_slip: t("slip_on_slip", "Named, still on the slip email"),
       needs_password: t("slip_needs_password", "Real email set, password not changed"),
       done: t("slip_done", "Finished"),
-      expired: t("slip_expired", "Deadline passed, not finished"),
+      expired: t("slp_expired", "Deadline passed, not finished"),
     })[s];
 
   const load = useCallback(async () => {
@@ -79,7 +79,7 @@ const SlipProgressPanel = ({ batchId }: { batchId?: number | null }) => {
   return (
     <Card>
       <div className="mb-1 flex flex-wrap items-center gap-3">
-        <h2 className="text-base font-semibold text-foreground">{t("slip_title", "Slip progress")}</h2>
+        <h2 className="text-base font-semibold text-foreground">{t("slp_title", "Slip progress")}</h2>
         <Chip tone="green">{t("slip_pct", "{{n}}% finished", { n: pct })}</Chip>
         <span className="text-sm text-muted-foreground">{t("slip_total", "{{n}} slips in all", { n: s.total })}</span>
       </div>

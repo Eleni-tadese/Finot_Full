@@ -2021,5 +2021,8 @@
   "rep_standing_summary": "{{r}} regular · {{a}} at risk · {{n}} never came",
   "att_slip_no_name": "slip, no name yet",
   "att_future_short": "future",
-  "today": "today"
+  "today": "today",
+  "slp_title": "Slip progress",
+  "slp_no_name": "Signed in, name not written",
+  "slp_expired": "Deadline passed, not finished"
 }

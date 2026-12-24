@@ -2021,5 +2021,8 @@
   "rep_standing_summary": "{{r}} idilee · {{a}} balaa irra · {{n}} gonkumaa hin dhufne",
   "att_slip_no_name": "waraqaa, maqaan ammas hin barreeffamne",
   "att_future_short": "fuulduraa",
-  "today": "har'a"
+  "today": "har'a",
+  "slp_title": "Adeemsa waraqaa",
+  "slp_no_name": "Seeneera, maqaan hin barreeffamne",
+  "slp_expired": "Yeroon darbeera, hin xumuramne"
 }

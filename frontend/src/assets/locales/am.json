@@ -2021,5 +2021,8 @@
   "rep_standing_summary": "{{r}} መደበኛ · {{a}} ስጋት ላይ · {{n}} በፍጹም ያልመጡ",
   "att_slip_no_name": "ወረቀት፣ ስም ገና አልተጻፈም",
   "att_future_short": "ወደፊት",
-  "today": "ዛሬ"
+  "today": "ዛሬ",
+  "slp_title": "የወረቀት ሂደት",
+  "slp_no_name": "ገብቷል፣ ስም አልተጻፈም",
+  "slp_expired": "ቀነ ገደቡ አልፏል፣ አልተጠናቀቀም"
 }
