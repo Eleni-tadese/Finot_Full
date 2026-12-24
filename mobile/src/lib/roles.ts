@@ -92,6 +92,14 @@ export const MANAGE_SECTIONS: ManageSection[] = [
     href: '/manage/overview',
   },
   {
+    key: 'users',
+    label: 'adm_users_title',
+    icon: 'manage-accounts',
+    roles: [ROLES.superAdmin],
+    step: 'P5',
+    href: '/manage/users',
+  },
+  {
     key: 'email-status',
     label: 'mng_sec_email',
     icon: 'mail',

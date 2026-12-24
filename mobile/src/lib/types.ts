@@ -673,3 +673,48 @@ export type QaQuestion = {
   is_approved: boolean;
   answers: QaAnswer[];
 };
+
+// --- Super Admin, Users and roles (Phase 5): GET /api/admin-console/users/ ---
+export type AdminUser = {
+  id: number;
+  username: string;
+  email: string;
+  full_name: string;
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  is_active: boolean;
+  roles: string[];
+  date_joined: string;
+  gender: 'M' | 'F' | null;
+  batch_year: number | null;
+  department: string;
+  dorm_block: number | null;
+  section: number | null;
+  service_group: string | null;
+  student_status: 'IN_CAMPUS' | 'GRADUATED' | null;
+  setup?: { pending: boolean; expired: boolean; needs_name: boolean; deadline: string; days_left: number } | null;
+};
+// GET /api/admin-console/roles/ : min_year = the year of study a role needs; via_group = given by naming a group's admin
+export type RoleOption = { name: string; label: string; min_year?: number | null; via_group?: boolean };
+// GET /api/admin-console/users/filters/ : the choices of the filters and the head count of each choice
+export type UserFilterOptions = {
+  batches: number[];
+  departments: string[];
+  dorm_blocks: number[];
+  sections: number[];
+  groups: { id: number; name: string }[];
+  counts?: Record<string, Record<string, number>>; // counts[filter][value]; department values are lower case
+};
+// GET /api/admin-console/users/<id>/ : everything about one person (the private part only for the Super Admin)
+export type PersonCard = StudentCard & {
+  roles?: string[];
+  full?: boolean;
+  emergency_name?: string;
+  emergency_phone?: string;
+  emergency_relation?: string;
+  home_address?: string;
+  confession_father?: string;
+  sms_opt_in?: boolean;
+};
+export type Specialization = 'ACADEMIC' | 'SOUL_TEACHER' | 'FAMILY' | 'PSYCHOTHERAPIST' | 'OTHER';

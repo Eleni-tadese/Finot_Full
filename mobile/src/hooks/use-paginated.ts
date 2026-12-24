@@ -14,6 +14,7 @@ export function usePaginated<T>(path: string) {
 
   const [items, setItems] = useState<T[]>([]);
   const [nextPath, setNextPath] = useState<string | null>(null);
+  const [count, setCount] = useState<number | null>(null); // how many rows the server has in all (null = not known yet)
   const [error, setError] = useState<ApiError | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -40,9 +41,11 @@ export function usePaginated<T>(path: string) {
         if (Array.isArray(page)) {
           setItems(page);
           setNextPath(null);
+          setCount(page.length);
         } else {
           setItems(page.results);
           setNextPath(toPath(page.next));
+          setCount(page.count);
         }
       } catch (e) {
         if (id === latest.current) {
@@ -81,6 +84,7 @@ export function usePaginated<T>(path: string) {
 
   return {
     items,
+    count,
     setItems, // lets a screen change one row at once (for example mark it as read)
     error,
     loading,
