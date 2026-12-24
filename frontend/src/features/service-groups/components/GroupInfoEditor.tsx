@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
@@ -11,6 +11,20 @@ import GroupForm from "./GroupForm";
 const GroupInfoEditor = ({ group, onSaved }: { group: ServiceGroup; onSaved: (g: ServiceGroup) => void }) => {
   const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
+  // The page's own `group` comes in the reader's language (the server translates it). An editor must work on
+  // the text AS IT WAS WRITTEN, or saving in Amharic or Oromo would put the translation over the original.
+  // ?raw=1 asks the server for the original text.
+  const [original, setOriginal] = useState<ServiceGroup | null>(null);
+  useEffect(() => {
+    let alive = true;
+    setOriginal(null);
+    axiosInstance
+      .get<ServiceGroup>(`/api/service/groups/${group.id}/`, { params: { raw: 1 } })
+      .then((res) => { if (alive) setOriginal(res.data); })
+      .catch(() => { if (alive) setOriginal(group); }); // better the translated text than an empty form
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [group.id, group.updated_at]);
 
   const save = async (data: FormData) => {
     setSaving(true);
@@ -39,24 +53,28 @@ const GroupInfoEditor = ({ group, onSaved }: { group: ServiceGroup; onSaved: (g:
         <Link to={`/dashboard/service/${group.id}`} className="btn-outline px-3 py-1.5 text-sm">{t("grp_preview", "See what students see")}</Link>
       </div>
 
-      <GroupForm
-        key={group.updated_at ?? group.id}
-        canEditName={false}
-        currentPhoto={group.photo}
-        initial={{
-          name: group.name,
-          summary: group.summary ?? "",
-          description: group.description ?? "",
-          activities: group.activities ?? "",
-          requirements: group.requirements ?? "",
-          commitment: group.commitment ?? "",
-          contact_info: group.contact_info ?? "",
-          video_url: group.video_url ?? "",
-        }}
-        submitLabel={t("save")}
-        submitting={saving}
-        onSubmit={save}
-      />
+      {original === null ? (
+        <p className="py-6 text-center text-sm text-muted-foreground">{t("loading")}...</p>
+      ) : (
+        <GroupForm
+          key={original.updated_at ?? original.id}
+          canEditName={false}
+          currentPhoto={original.photo}
+          initial={{
+            name: original.name,
+            summary: original.summary ?? "",
+            description: original.description ?? "",
+            activities: original.activities ?? "",
+            requirements: original.requirements ?? "",
+            commitment: original.commitment ?? "",
+            contact_info: original.contact_info ?? "",
+            video_url: original.video_url ?? "",
+          }}
+          submitLabel={t("save")}
+          submitting={saving}
+          onSubmit={save}
+        />
+      )}
     </div>
   );
 };
